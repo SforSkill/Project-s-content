@@ -1,5 +1,5 @@
 # Projet S — rule profiles. Selected with `--rules <profile>` (server) or the UI.
-# Every field not listed takes the default value documented in crates/game-rules.
+# Every field not listed takes the default value documented in crates/ps-rules.
 
 # Official format: MR15 (first to 16), overtime MR3 at 10000.
 [competitive]

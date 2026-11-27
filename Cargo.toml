@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/ps-content-check", "tools/ps-mapgen"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "LicenseRef-Proprietary"
+publish = false
+repository = "https://github.com/SforSkill/Project-s-content"
+
+[workspace.dependencies]
+ps-sim-core = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
+ps-physics = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
+ps-weapons = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
+ps-rules = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
+ps-sim = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
+glam = { version = "0.33", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+ron = "0.12"
+sha2 = "0.11"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace.lints.rust]
+unsafe_code = "deny"

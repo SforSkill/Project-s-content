@@ -1,7 +1,7 @@
 # Cartes
 
-Les cartes sont **écrites en code** dans `tools/mapgen/src/main.rs`, puis générées
-dans `maps/*.ron` avec `cargo run -p mapgen`. Le code se relit, la génération est
+Les cartes sont **écrites en code** dans `tools/ps-mapgen/src/main.rs`, puis générées
+dans `maps/*.ron` avec `cargo run -p ps-mapgen`. Le code se relit, la génération est
 reproductible, et toute la géométrie est originale.
 
 La construction se fait en trois temps :
@@ -32,6 +32,6 @@ atteindre les deux sites depuis les deux points d'apparition.
 
 ## Modifier une carte
 
-Éditer le code de la carte dans `tools/mapgen`, puis lancer `cargo run -p mapgen`
-et `cargo test -p game-sim`. Ne pas éditer les `.ron` à la main : ils sont
+Éditer le code de la carte dans `tools/ps-mapgen`, puis lancer `cargo run -p ps-mapgen`
+et `cargo test -p ps-sim`. Ne pas éditer les `.ron` à la main : ils sont
 régénérés.

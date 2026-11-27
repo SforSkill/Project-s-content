@@ -1,0 +1,59 @@
+format = 1
+version = "0.1.0"
+data_fingerprint = "2aa9cbf7b64f57f0"
+
+[files."configs/materials.toml"]
+size = 2684
+sha256 = "e1d05a2569c6ea55ce1ca5f527609bbf4464f5fa799450cc1904c1ba07a374f2"
+targets = [
+    "client",
+    "server",
+]
+
+[files."configs/movement.toml"]
+size = 754
+sha256 = "91389960d27349e0a3e3526b2135adbc186fee4f8674046a3f97e044f116e2ca"
+targets = [
+    "client",
+    "server",
+]
+
+[files."configs/rules.toml"]
+size = 1668
+sha256 = "de30b86681388c4832cc57fa81715e1ef914e4b49c25a53089e0b535ec62b048"
+targets = [
+    "client",
+    "server",
+]
+
+[files."configs/weapons.toml"]
+size = 5582
+sha256 = "777f2fb2dd007252a4bc65dada2d2271b12b2aad30b86f5eaa97d54d59e27e16"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/ps_citadel.ron"]
+size = 13429
+sha256 = "07b3fa030bffebb4a8a2d38f893ce70b7c342dbd3074f14db956213115faf88e"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/ps_duel_lab.ron"]
+size = 5421
+sha256 = "cc6a28362771cfeebe27ce8ee33d4e330b7b8953bb2bbc3e12c2aca135ff110c"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/ps_training_lab.ron"]
+size = 21152
+sha256 = "5d893fad5c52351e5ef974874e5aef73f9037d2db84870a8bc3d92441d67bae3"
+targets = [
+    "client",
+    "server",
+]
