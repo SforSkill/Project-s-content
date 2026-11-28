@@ -12,6 +12,7 @@ La construction se fait en trois temps :
 
 | Carte | Nom | Briques | Modes | Usage |
 |---|---|---|---|---|
+| `ps_aim_duel` | Aim Duel | 26 | duel, deathmatch, training | arène 1v1 longue et étroite : longue ligne de vue entre les spawns, couverts bas symétriques, lignes rouges au sol (milieu, couloirs) |
 | `ps_citadel` | Citadelle | 50 | competitive, deathmatch, training | carte compétitive : 2 sites de bombe, zones d'achat, routes longues et courtes, murs traversables |
 | `ps_duel_lab` | Duel Lab | 23 | duel, deathmatch, training | arène 1v1 ; utilisée par les tests réseau et le laboratoire |
 | `ps_training_lab` | Training Lab | 56 | training, deathmatch | stand de tir : cibles, murs de chaque matériau pour tester la pénétration |

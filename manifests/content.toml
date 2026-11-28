@@ -1,6 +1,6 @@
 format = 1
 version = "0.1.0"
-data_fingerprint = "2aa9cbf7b64f57f0"
+data_fingerprint = "62b007c0943f7adc"
 
 [files."configs/materials.toml"]
 size = 2684
@@ -29,6 +29,14 @@ targets = [
 [files."configs/weapons.toml"]
 size = 5582
 sha256 = "777f2fb2dd007252a4bc65dada2d2271b12b2aad30b86f5eaa97d54d59e27e16"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/ps_aim_duel.ron"]
+size = 6098
+sha256 = "5d3d7327974d9235e3d0d15e417e977a595240ec4e09812111db23e4f9734180"
 targets = [
     "client",
     "server",

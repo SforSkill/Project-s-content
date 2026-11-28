@@ -27,7 +27,8 @@ fn shipped_rules_file_is_valid() {
 #[test]
 fn whole_content_loads() {
     let data = ps_sim::GameData::load(root()).expect("content loads with the pinned simulation");
-    assert_eq!(data.maps.len(), 3);
+    // ps_aim_duel, ps_citadel, ps_duel_lab, ps_training_lab
+    assert_eq!(data.maps.len(), 4);
 }
 
 #[test]

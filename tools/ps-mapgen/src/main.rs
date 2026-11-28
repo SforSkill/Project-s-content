@@ -621,6 +621,82 @@ fn duel_lab() -> MapDef {
     b.map
 }
 
+/// Long, narrow 1v1 aim arena: open sightline between the spawns, low symmetric
+/// cover for peeking and counter-strafing, red floor lines marking the centre and lanes.
+/// Every element is mirrored through the centre (x, z) -> (-x, -z).
+fn aim_duel() -> MapDef {
+    let mut b = Builder::new(
+        "ps_aim_duel",
+        "Aim Duel",
+        &["duel", "deathmatch", "training"],
+        Vec3::new(-768.0, -32.0, -2048.0),
+        Vec3::new(768.0, 1536.0, 2048.0),
+    );
+    b.map.sky_color = [0.6, 0.64, 0.7];
+    b.perimeter(256.0, "concrete_dark");
+    b.shell("tile", 256.0);
+
+    // Floor markings: 1 unit high, well under the step size, so they never block movement.
+    b.solid(
+        Vec3::new(-736.0, 0.0, -8.0),
+        Vec3::new(736.0, 1.0, 8.0),
+        "site_a",
+    );
+    for x in [-256.0f32, 256.0] {
+        b.solid(
+            Vec3::new(x - 4.0, 0.0, -2016.0),
+            Vec3::new(x + 4.0, 1.0, 2016.0),
+            "site_a",
+        );
+    }
+
+    // Centre: a waist-high block, jumpable but enough to break the mid sightline.
+    b.solid(
+        Vec3::new(-64.0, 0.0, -48.0),
+        Vec3::new(64.0, 48.0, 48.0),
+        "concrete",
+    );
+
+    // Mirrored cover, listed for the +z half as (x0, z0, x1, z1, height, material).
+    let half: [(f32, f32, f32, f32, f32, &str); 6] = [
+        // Low walls that hide a crouching player (duck hull 54).
+        (-544.0, 512.0, -288.0, 544.0, 64.0, "brick"),
+        (288.0, 896.0, 544.0, 928.0, 64.0, "brick"),
+        // Crates for standing peeks.
+        (96.0, 384.0, 192.0, 480.0, 96.0, "crate"),
+        (-192.0, 1152.0, -96.0, 1248.0, 96.0, "crate"),
+        // Thin wallbang panel near the side.
+        (544.0, 1344.0, 560.0, 1600.0, 128.0, "metal_thin"),
+        // Spawn shelter.
+        (-160.0, 1696.0, 160.0, 1728.0, 96.0, "concrete"),
+    ];
+    for (x0, z0, x1, z1, h, mat) in half {
+        b.solid(Vec3::new(x0, 0.0, z0), Vec3::new(x1, h, z1), mat);
+        b.solid(Vec3::new(-x1, 0.0, -z1), Vec3::new(-x0, h, -z0), mat);
+    }
+
+    b.spawn(Team::Attack, 0.0, 0.0, 1880.0, 0.0);
+    b.spawn(Team::Defense, 0.0, 0.0, -1880.0, 180.0);
+    for (x, z, yaw) in [
+        (-560.0, 1800.0, 0.0),
+        (560.0, 1800.0, 0.0),
+        (-560.0, -1800.0, 180.0),
+        (560.0, -1800.0, 180.0),
+        (-640.0, 200.0, 270.0),
+        (640.0, -200.0, 90.0),
+    ] {
+        b.dm(x, 0.0, z, yaw);
+    }
+    b.map.buy_zones.push(ZoneDef {
+        name: "buy".into(),
+        team: Team::Spectator,
+        min: Vec3::new(-768.0, 0.0, -2048.0),
+        max: Vec3::new(768.0, 400.0, 2048.0),
+    });
+    b.label(0.0, 80.0, 0.0, "Milieu");
+    b.map
+}
+
 fn main() {
     let out = std::env::args()
         .nth(1)
@@ -630,7 +706,7 @@ fn main() {
     let cfg = ron::ser::PrettyConfig::new()
         .depth_limit(3)
         .struct_names(false);
-    for map in [citadel(), training_lab(), duel_lab()] {
+    for map in [citadel(), training_lab(), duel_lab(), aim_duel()] {
         let text = ron::ser::to_string_pretty(&map, cfg.clone()).expect("serialize map");
         let path = out.join(format!("{}.ron", map.name));
         let header = format!(
