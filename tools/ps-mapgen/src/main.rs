@@ -1,7 +1,7 @@
 //! Generates the original Projet S maps into `maps/*.ron`.
 //!
 //! `cargo run -p ps-mapgen -- [output_dir]` (default `maps/`). The maps are authored in
-//! code so they stay reviewable and reproducible: a grid of 128-unit cells is carved
+//! code so they stay reviewable and reproducible: a grid of 96-unit cells is carved
 //! out of solid rock, walls are merged into the fewest boxes, then props (crates,
 //! platforms, thin wallbang walls, ramps) are added. All geometry is original.
 
@@ -195,6 +195,20 @@ impl Grid {
         )
     }
 
+    /// Square-footprint box of `size` units centred on a fractional cell position.
+    fn block(&self, b: &mut Builder, at: (f32, f32), size: f32, y: (f32, f32), mat: &str) {
+        let (x, z) = (
+            self.origin.x + at.0 * self.cell,
+            self.origin.z + at.1 * self.cell,
+        );
+        let h = size * 0.5;
+        b.solid(
+            Vec3::new(x - h, y.0, z - h),
+            Vec3::new(x + h, y.1, z + h),
+            mat,
+        );
+    }
+
     /// Greedy rectangle merge of the solid cells.
     fn walls(&self, b: &mut Builder, height: f32, mat: &str) {
         let mut used = vec![false; self.solid.len()];
@@ -233,17 +247,22 @@ impl Grid {
     }
 }
 
+/// Grid cell of the competitive map: 96 u gives 192-384 u lanes (hull 32 u).
+const CELL: f32 = 96.0;
+/// Wall height of the competitive map (4.5 hulls less eye line; walls block sight).
+const WALL_H: f32 = 192.0;
+
 /// Competitive 5v5 map, two bomb sites, three lanes.
 fn citadel() -> MapDef {
     let mut b = Builder::new(
         "ps_citadel",
         "Citadelle",
         &["competitive", "deathmatch", "training"],
-        Vec3::new(-2048.0, -32.0, -2048.0),
-        Vec3::new(2048.0, 1536.0, 2048.0),
+        Vec3::new(-1536.0, -32.0, -1536.0),
+        Vec3::new(1536.0, 1536.0, 1536.0),
     );
     b.map.sky_color = [0.62, 0.68, 0.78];
-    let mut g = Grid::new(32, 32, 128.0, Vec3::new(-2048.0, 0.0, -2048.0));
+    let mut g = Grid::new(32, 32, CELL, Vec3::new(-1536.0, 0.0, -1536.0));
     // Defender spawn (north) and the two sites.
     g.carve(12, 1, 19, 5);
     g.carve(1, 1, 8, 6); // site A
@@ -264,8 +283,8 @@ fn citadel() -> MapDef {
     g.carve(18, 14, 25, 15); // mid → B window
     g.carve(14, 22, 17, 24); // T → mid
     g.carve(11, 25, 20, 30); // attacker spawn (south)
-    g.walls(&mut b, 256.0, "concrete");
-    b.shell("sand", 256.0);
+    g.walls(&mut b, WALL_H, "concrete");
+    b.shell("sand", WALL_H);
 
     // Site A: raised platform with a 16-unit step all around its open sides.
     let (lo, hi) = g.rect(1, 1, 8, 5, 0.0, 32.0);
@@ -274,24 +293,21 @@ fn citadel() -> MapDef {
     b.solid(lo, hi, "tile");
     let (lo, hi) = g.rect(9, 3, 9, 4, 0.0, 16.0);
     b.solid(lo, hi, "tile");
-    let (lo, hi) = g.rect(3, 2, 4, 3, 32.0, 96.0);
-    b.solid(lo, hi, "crate");
-    let (lo, hi) = g.rect(6, 4, 6, 4, 32.0, 80.0);
-    b.solid(lo, hi, "crate");
+    // Crates on the platform: 64 u (waist/chest cover) and a 48 u one.
+    g.block(&mut b, (3.5, 2.5), 64.0, (32.0, 96.0), "crate");
+    g.block(&mut b, (6.5, 4.5), 48.0, (32.0, 80.0), "crate");
     // Pillar on A.
-    let (lo, hi) = g.rect(7, 1, 7, 1, 32.0, 256.0);
+    let (lo, hi) = g.rect(7, 1, 7, 1, 32.0, WALL_H);
     b.solid(lo, hi, "brick");
     b.map
         .bomb_sites
         .push(zone(&g, "A", Team::Spectator, 1, 1, 8, 6));
 
     // Site B: crates, a stacked crate (boost) and a thin metal shed wall.
-    let (lo, hi) = g.rect(27, 2, 28, 3, 0.0, 64.0);
-    b.solid(lo, hi, "crate");
-    let (lo, hi) = g.rect(27, 2, 27, 2, 64.0, 112.0);
-    b.solid(lo, hi, "crate");
-    let (lo, hi) = g.rect(25, 5, 25, 5, 0.0, 48.0);
-    b.solid(lo, hi, "crate");
+    g.block(&mut b, (27.5, 2.5), 64.0, (0.0, 64.0), "crate");
+    g.block(&mut b, (28.5, 3.5), 64.0, (0.0, 64.0), "crate");
+    g.block(&mut b, (27.5, 2.5), 48.0, (64.0, 112.0), "crate");
+    g.block(&mut b, (25.5, 5.5), 56.0, (0.0, 48.0), "crate");
     let x = g.x(30);
     b.solid(
         Vec3::new(x - 8.0, 0.0, g.z(1)),
@@ -301,15 +317,13 @@ fn citadel() -> MapDef {
     b.map
         .bomb_sites
         .push(zone(&g, "B", Team::Spectator, 24, 1, 30, 6));
-    // Tunnel ceiling (low covered section).
-    let (lo, hi) = g.rect(26, 9, 28, 16, 160.0, 192.0);
+    // Tunnel ceiling (low covered section, 144 u clearance).
+    let (lo, hi) = g.rect(26, 9, 28, 16, 144.0, WALL_H);
     b.solid(lo, hi, "concrete_dark");
 
     // Mid: central cover box, low wall near the defenders.
-    let (lo, hi) = g.rect(15, 15, 16, 15, 0.0, 48.0);
-    b.solid(lo, hi, "concrete");
-    let (lo, hi) = g.rect(14, 9, 14, 9, 0.0, 64.0);
-    b.solid(lo, hi, "crate");
+    g.block(&mut b, (16.0, 15.5), 160.0, (0.0, 48.0), "concrete");
+    g.block(&mut b, (14.5, 9.5), 64.0, (0.0, 64.0), "crate");
     // Window: thin wood wall, half of the passage (wallbang spot).
     let x = g.x(21);
     b.solid(
@@ -317,28 +331,26 @@ fn citadel() -> MapDef {
         Vec3::new(x + 8.0, 112.0, g.z(15)),
         "wood",
     );
-    b.label(x + 4.0, 130.0, g.z(14) + 64.0, "Bois 8 u");
+    b.label(x + 4.0, 130.0, g.z(14) + CELL * 0.5, "Bois 8 u");
     // A short: metal door frame (thin plaster wall with a gap).
     let z = g.z(11);
     b.solid(
         Vec3::new(g.x(9), 0.0, z),
-        Vec3::new(g.x(10), 256.0, z + 8.0),
+        Vec3::new(g.x(10), WALL_H, z + 8.0),
         "plaster",
     );
-    // A long: ramp up to a small ledge and back down.
+    // A long: ramp up to a small ledge and back down (rise 48 over 96, ~27°).
     let (lo, hi) = g.rect(1, 14, 1, 15, 0.0, 48.0);
     b.solid(lo, hi, "brick");
     b.ramp(
         Vec3::new(g.x(1), 0.0, g.z(16)),
-        Vec3::new(g.x(2), 48.0, g.z(16) + 96.0),
+        Vec3::new(g.x(2), 48.0, g.z(16) + CELL),
         RampDir::NegZ,
         "brick",
     );
     // T side crates.
-    let (lo, hi) = g.rect(5, 22, 5, 22, 0.0, 64.0);
-    b.solid(lo, hi, "crate");
-    let (lo, hi) = g.rect(22, 20, 22, 20, 0.0, 64.0);
-    b.solid(lo, hi, "crate");
+    g.block(&mut b, (5.5, 22.5), 64.0, (0.0, 64.0), "crate");
+    g.block(&mut b, (22.5, 20.5), 64.0, (0.0, 64.0), "crate");
 
     // Spawns.
     for (c, r) in [(13, 2), (15, 2), (17, 2), (14, 4), (16, 4)] {
@@ -381,14 +393,14 @@ fn citadel() -> MapDef {
         };
         b.dm(x, y, z, yaw);
     }
-    b.label(g.center(4, 3).0, 220.0, g.center(4, 3).1, "Site A");
-    b.label(g.center(27, 4).0, 200.0, g.center(27, 4).1, "Site B");
-    b.label(g.center(15, 12).0, 200.0, g.center(15, 12).1, "Mid");
+    b.label(g.center(4, 3).0, 170.0, g.center(4, 3).1, "Site A");
+    b.label(g.center(27, 4).0, 170.0, g.center(27, 4).1, "Site B");
+    b.label(g.center(15, 12).0, 170.0, g.center(15, 12).1, "Mid");
     b.map
 }
 
 fn zone(g: &Grid, name: &str, team: Team, c0: usize, r0: usize, c1: usize, r1: usize) -> ZoneDef {
-    let (min, max) = g.rect(c0, r0, c1, r1, 0.0, 200.0);
+    let (min, max) = g.rect(c0, r0, c1, r1, 0.0, 192.0);
     ZoneDef {
         name: name.into(),
         team,
@@ -407,8 +419,8 @@ fn training_lab() -> MapDef {
         Vec3::new(1536.0, 1536.0, 1024.0),
     );
     b.map.sky_color = [0.6, 0.66, 0.74];
-    b.perimeter(384.0, "concrete_dark");
-    b.shell("concrete", 384.0);
+    b.perimeter(256.0, "concrete_dark");
+    b.shell("concrete", 256.0);
     b.spawn(Team::Attack, 0.0, 0.0, 800.0, 0.0);
     b.spawn(Team::Defense, 120.0, 0.0, 800.0, 0.0);
     b.spawn(Team::Attack, -120.0, 0.0, 800.0, 0.0);
@@ -560,16 +572,16 @@ fn duel_lab() -> MapDef {
         "ps_duel_lab",
         "Duel Lab",
         &["duel", "deathmatch", "training"],
-        Vec3::new(-1024.0, -32.0, -1536.0),
-        Vec3::new(1024.0, 1536.0, 1536.0),
+        Vec3::new(-1024.0, -32.0, -1280.0),
+        Vec3::new(1024.0, 1536.0, 1280.0),
     );
     b.map.sky_color = [0.7, 0.62, 0.55];
-    b.perimeter(320.0, "brick");
-    b.shell("sand", 320.0);
+    b.perimeter(256.0, "brick");
+    b.shell("sand", 256.0);
     // Symmetric cover (mirrored on z and x).
     b.solid(
-        Vec3::new(-96.0, 0.0, -96.0),
-        Vec3::new(96.0, 256.0, 96.0),
+        Vec3::new(-80.0, 0.0, -80.0),
+        Vec3::new(80.0, 192.0, 80.0),
         "concrete",
     );
     for s in [-1.0f32, 1.0] {
@@ -600,13 +612,13 @@ fn duel_lab() -> MapDef {
             "wood",
         );
     }
-    b.spawn(Team::Attack, 0.0, 0.0, 1300.0, 0.0);
-    b.spawn(Team::Defense, 0.0, 0.0, -1300.0, 180.0);
+    b.spawn(Team::Attack, 0.0, 0.0, 1100.0, 0.0);
+    b.spawn(Team::Defense, 0.0, 0.0, -1100.0, 180.0);
     for (x, z, yaw) in [
-        (-700.0, 1200.0, 0.0),
-        (700.0, 1200.0, 0.0),
-        (-700.0, -1200.0, 180.0),
-        (700.0, -1200.0, 180.0),
+        (-700.0, 1000.0, 0.0),
+        (700.0, 1000.0, 0.0),
+        (-700.0, -1000.0, 180.0),
+        (700.0, -1000.0, 180.0),
         (-800.0, 0.0, 270.0),
         (800.0, 0.0, 90.0),
     ] {
@@ -615,8 +627,8 @@ fn duel_lab() -> MapDef {
     b.map.buy_zones.push(ZoneDef {
         name: "buy".into(),
         team: Team::Spectator,
-        min: Vec3::new(-1024.0, 0.0, -1536.0),
-        max: Vec3::new(1024.0, 400.0, 1536.0),
+        min: Vec3::new(-1024.0, 0.0, -1280.0),
+        max: Vec3::new(1024.0, 400.0, 1280.0),
     });
     b.map
 }
@@ -629,8 +641,8 @@ fn aim_duel() -> MapDef {
         "ps_aim_duel",
         "Aim Duel",
         &["duel", "deathmatch", "training"],
-        Vec3::new(-768.0, -32.0, -2048.0),
-        Vec3::new(768.0, 1536.0, 2048.0),
+        Vec3::new(-768.0, -32.0, -1344.0),
+        Vec3::new(768.0, 1536.0, 1344.0),
     );
     b.map.sky_color = [0.6, 0.64, 0.7];
     b.perimeter(256.0, "concrete_dark");
@@ -644,8 +656,8 @@ fn aim_duel() -> MapDef {
     );
     for x in [-256.0f32, 256.0] {
         b.solid(
-            Vec3::new(x - 4.0, 0.0, -2016.0),
-            Vec3::new(x + 4.0, 1.0, 2016.0),
+            Vec3::new(x - 4.0, 0.0, -1312.0),
+            Vec3::new(x + 4.0, 1.0, 1312.0),
             "site_a",
         );
     }
@@ -660,28 +672,28 @@ fn aim_duel() -> MapDef {
     // Mirrored cover, listed for the +z half as (x0, z0, x1, z1, height, material).
     let half: [(f32, f32, f32, f32, f32, &str); 6] = [
         // Low walls that hide a crouching player (duck hull 54).
-        (-544.0, 512.0, -288.0, 544.0, 64.0, "brick"),
-        (288.0, 896.0, 544.0, 928.0, 64.0, "brick"),
+        (-544.0, 448.0, -288.0, 480.0, 64.0, "brick"),
+        (288.0, 768.0, 544.0, 800.0, 64.0, "brick"),
         // Crates for standing peeks.
-        (96.0, 384.0, 192.0, 480.0, 96.0, "crate"),
-        (-192.0, 1152.0, -96.0, 1248.0, 96.0, "crate"),
+        (96.0, 320.0, 176.0, 400.0, 72.0, "crate"),
+        (-176.0, 960.0, -96.0, 1040.0, 72.0, "crate"),
         // Thin wallbang panel near the side.
-        (544.0, 1344.0, 560.0, 1600.0, 128.0, "metal_thin"),
+        (544.0, 1024.0, 560.0, 1248.0, 128.0, "metal_thin"),
         // Spawn shelter.
-        (-160.0, 1696.0, 160.0, 1728.0, 96.0, "concrete"),
+        (-160.0, 1120.0, 160.0, 1152.0, 96.0, "concrete"),
     ];
     for (x0, z0, x1, z1, h, mat) in half {
         b.solid(Vec3::new(x0, 0.0, z0), Vec3::new(x1, h, z1), mat);
         b.solid(Vec3::new(-x1, 0.0, -z1), Vec3::new(-x0, h, -z0), mat);
     }
 
-    b.spawn(Team::Attack, 0.0, 0.0, 1880.0, 0.0);
-    b.spawn(Team::Defense, 0.0, 0.0, -1880.0, 180.0);
+    b.spawn(Team::Attack, 0.0, 0.0, 1200.0, 0.0);
+    b.spawn(Team::Defense, 0.0, 0.0, -1200.0, 180.0);
     for (x, z, yaw) in [
-        (-560.0, 1800.0, 0.0),
-        (560.0, 1800.0, 0.0),
-        (-560.0, -1800.0, 180.0),
-        (560.0, -1800.0, 180.0),
+        (-448.0, 1200.0, 0.0),
+        (448.0, 1200.0, 0.0),
+        (-448.0, -1200.0, 180.0),
+        (448.0, -1200.0, 180.0),
         (-640.0, 200.0, 270.0),
         (640.0, -200.0, 90.0),
     ] {
@@ -690,8 +702,8 @@ fn aim_duel() -> MapDef {
     b.map.buy_zones.push(ZoneDef {
         name: "buy".into(),
         team: Team::Spectator,
-        min: Vec3::new(-768.0, 0.0, -2048.0),
-        max: Vec3::new(768.0, 400.0, 2048.0),
+        min: Vec3::new(-768.0, 0.0, -1344.0),
+        max: Vec3::new(768.0, 400.0, 1344.0),
     });
     b.label(0.0, 80.0, 0.0, "Milieu");
     b.map

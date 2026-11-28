@@ -3,6 +3,11 @@
 # Rules: the first recoil entry is always [0, 0] (first shot exact); there is no
 # standing spread at all; random spread only while moving or airborne.
 # Recoil entries are cumulative (pitch up, yaw left) offsets for shot index i.
+# Recoil recovery (after recoil_recovery_delay s without firing), analytic in time:
+#   di/dt = -recoil_decay_exp * i - recoil_recovery   (i = shot index, floored at 0)
+# recoil_recovery = linear term (shots/s); recoil_decay_exp = exponential term (1/s,
+# optional, default 0 = purely linear). Calibrated by feel on CS:GO (decay2_exp 8,
+# decay2_lin 18); not a CS:GO value.
 
 [equipment]
 kevlar_price = 650
@@ -61,6 +66,7 @@ air_spread = 5.0
 tagging = 0.35
 recoil_recovery = 8.0
 recoil_recovery_delay = 0.1
+recoil_decay_exp = 6.0
 recoil_pattern = [[0.0, 0.0], [0.9, 0.0], [1.7, -0.2], [2.4, 0.2], [3.0, 0.0], [3.5, -0.3]]
 
 [[weapon]]
@@ -88,6 +94,7 @@ air_spread = 4.5
 tagging = 0.32
 recoil_recovery = 11.0
 recoil_recovery_delay = 0.09
+recoil_decay_exp = 6.0
 recoil_pattern = [
   [0.0, 0.0], [0.35, 0.0], [0.75, 0.05], [1.15, 0.1], [1.55, 0.05], [1.9, -0.05],
   [2.2, -0.2], [2.45, -0.4], [2.65, -0.55], [2.8, -0.5], [2.9, -0.3], [3.0, -0.05],
@@ -121,6 +128,7 @@ air_spread = 7.0
 tagging = 0.4
 recoil_recovery = 9.0
 recoil_recovery_delay = 0.12
+recoil_decay_exp = 6.0
 recoil_pattern = [
   [0.0, 0.0], [0.45, 0.0], [1.05, 0.05], [1.8, 0.1], [2.6, 0.05], [3.4, -0.05],
   [4.1, -0.15], [4.7, -0.1], [5.15, 0.15], [5.5, 0.5], [5.75, 0.9], [5.9, 1.3],
