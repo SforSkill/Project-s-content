@@ -2,6 +2,13 @@
 
 Toutes les versions de `Project-s-content`. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.3.0](https://github.com/SforSkill/Project-s-content/compare/v0.2.0...v0.3.0) (2026-11-28)
+
+
+### Features
+
+* **maps:** proportions des cartes et récupération du recul ([#4](https://github.com/SforSkill/Project-s-content/issues/4)) ([45d33cc](https://github.com/SforSkill/Project-s-content/commit/45d33ccd3504d9198bc9f4326e350503ffc38375))
+
 ## [0.2.0](https://github.com/SforSkill/Project-s-content/compare/v0.1.0...v0.2.0) (2026-11-28)
 
 
