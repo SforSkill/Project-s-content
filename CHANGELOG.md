@@ -2,6 +2,14 @@
 
 Toutes les versions de `Project-s-content`. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.2.0](https://github.com/SforSkill/Project-s-content/compare/v0.1.0...v0.2.0) (2026-11-28)
+
+
+### Features
+
+* **maps:** ajoute ps_aim_duel, arène de duel aim ([#2](https://github.com/SforSkill/Project-s-content/issues/2)) ([2862f59](https://github.com/SforSkill/Project-s-content/commit/2862f59a84a6a851f5299d0d21d3d839c804316e))
+* **weapons:** ajuste la vitesse max de l'AR-7 et du HX-50 ([#1](https://github.com/SforSkill/Project-s-content/issues/1)) ([2636455](https://github.com/SforSkill/Project-s-content/commit/2636455971f600ab9668cf7e6fbfd9071379b156))
+
 ## [Non publié]
 
 ### Modifié
