@@ -5,7 +5,7 @@ dans `maps/*.ron` avec `cargo run -p ps-mapgen`. Le code se relit, la générati
 reproductible, et toute la géométrie est originale.
 
 La construction se fait en trois temps :
-1. une grille de cases de 128 unités est creusée dans la roche ;
+1. une grille de cases de 96 unités est creusée dans la roche ;
 2. les murs sont fusionnés en un minimum de boîtes ;
 3. les éléments sont ajoutés : caisses, plates-formes, murs minces traversables,
    rampes.
@@ -16,6 +16,26 @@ La construction se fait en trois temps :
 | `ps_citadel` | Citadelle | 50 | competitive, deathmatch, training | carte compétitive : 2 sites de bombe, zones d'achat, routes longues et courtes, murs traversables |
 | `ps_duel_lab` | Duel Lab | 23 | duel, deathmatch, training | arène 1v1 ; utilisée par les tests réseau et le laboratoire |
 | `ps_training_lab` | Training Lab | 56 | training, deathmatch | stand de tir : cibles, murs de chaque matériau pour tester la pénétration |
+
+## Échelle (hull 32 x 32 x 72, accroupi 54, marche 18, saut ~57)
+
+Les cartes ont été réduites localement (pas de multiplicateur global) pour coller au
+personnage. Le test `maps_scale` vérifie que les spawns ne sont pas dans une brique et
+que chaque spawn atteint les autres spawns et les sites avec le hull (marge 4 u), et que
+Citadelle reste à 7-20 s de trajet depuis le spawn attaquant (mesuré : A 12,9 s, B 14,8 s).
+
+| Dimension | Avant | Après |
+|---|---|---|
+| Citadelle : taille, case | 4096 x 4096, 128 | 3072 x 3072, 96 |
+| Citadelle : couloirs (A court, T vers B) | 256 | 192 |
+| Citadelle : couloirs (mid, A long) | 512 / 384 | 384 / 288 |
+| Citadelle : hauteur des murs, plafond tunnel | 256, 160 | 192, 144 |
+| Citadelle : caisses | 256 x 256 x 64, 128 x 128 | 64 x 64 (48-64 de haut) |
+| Citadelle : spawn T vers sites | non mesuré (~20 s) | A 12,9 s, B 14,8 s |
+| Duel Lab : taille, spawns | 2048 x 3072, 2600 u | 2048 x 2560, 2200 u |
+| Aim Duel : taille, spawns | 1536 x 4096, 3760 u | 1536 x 2688, 2400 u |
+| Murs d'enceinte des arènes | 256-384 | 256 |
+| Training Lab | inchangé (stand de test, cibles à 10-40 m) | inchangé |
 
 ## Format (`MapDef`, RON)
 

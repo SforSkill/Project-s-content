@@ -120,6 +120,7 @@ dependencies = [
 name = "ps-content-check"
 version = "0.1.0"
 dependencies = [
+ "ps-physics",
  "ps-rules",
  "ps-sim",
  "ps-sim-core",

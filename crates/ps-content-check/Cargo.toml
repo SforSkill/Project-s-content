@@ -22,6 +22,7 @@ sha2.workspace = true
 ps-sim-core.workspace = true
 ps-weapons.workspace = true
 ps-rules.workspace = true
+ps-physics.workspace = true
 
 [lints]
 workspace = true
