@@ -12,6 +12,8 @@ La construction se fait en trois temps :
 
 | Carte | Nom | Briques | Modes | Usage |
 |---|---|---|---|---|
+| `aim_redline_ps` | Redline | 74 + 47 props | training, duel, deathmatch | arène industrielle symétrique 2304 x 3072 (symétrie centrale testée) : conteneurs, caisses, passerelle à 96 u, ligne rouge centrale ; habillage GLB |
+| `de_foundry` | Foundry | 117 + 42 props | competitive (5v5 MR15), deathmatch | carte bombe originale : 2 sites (A surélevé 32 u, B avec mezzanine 96 u), mid autour d'un four avec passerelle, 3 voies (A long, mid, tunnel B), garage, fenêtre et tôle traversables ; habillage GLB |
 | `ps_aim_duel` | Aim Duel | 26 | duel, deathmatch, training | arène 1v1 longue et étroite : longue ligne de vue entre les spawns, couverts bas symétriques, lignes rouges au sol (milieu, couloirs) |
 | `ps_citadel` | Citadelle | 50 | competitive, deathmatch, training | carte compétitive : 2 sites de bombe, zones d'achat, routes longues et courtes, murs traversables |
 | `ps_duel_lab` | Duel Lab | 23 | duel, deathmatch, training | arène 1v1 ; utilisée par les tests réseau et le laboratoire |
@@ -50,6 +52,25 @@ Citadelle reste à 7-20 s de trajet depuis le spawn attaquant (mesuré : A 12,9 
 Le test `shipped_data_and_maps_are_valid` charge toutes les cartes livrées.
 `citadel_nav_connects_spawns_to_both_sites` vérifie que les bots peuvent
 atteindre les deux sites depuis les deux points d'apparition.
+
+## Habillage (props du catalogue)
+
+`ps-mapgen` lit `catalog/assets.toml`. `Builder::prop(id, pos, yaw_deg)` (yaw multiple de 90,
+pivot au centre de la base, façade vers +Z, rotation de Bevy autour de +Y) écrit :
+- dans `maps/<carte>.ron`, les boîtes de collision de l'asset (AABB tournées, matériau
+  `phys_material`, balles selon `bullets`), vues par le serveur et les bots ;
+- dans `maps/dressing/<carte>.ron` (`MapDressing` : éclairage, props, méta), le placement
+  visuel, pour le client seulement (manifeste : cible `client`).
+
+`ps-sim` ignore `maps/dressing/`. La miniature `maps/thumbs/<carte>.png` est référencée mais
+doit être produite par une vraie capture du jeu.
+
+## Navigation des bots
+
+`maps_nav` (ps-content-check) construit le `NavGraph` de Redline et Foundry : tous les
+spawns sont reliés entre eux et aux sites, Foundry est à 10-13 s (attaquants) et 4-6 s
+(défenseurs) des sites à 250 u/s, Redline est symétrique, et des bots jouent une partie à
+graine fixe sans rester au spawn.
 
 ## Modifier une carte
 

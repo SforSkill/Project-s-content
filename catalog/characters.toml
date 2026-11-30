@@ -1,0 +1,39 @@
+# Généré par build_catalog.py. Squelette commun `quaternius-ual65` (65 os) : un clip s'applique à tout personnage.
+
+[[character]]
+id = "quaternius.ubc.superhero_male"
+path = "assets/characters/ubc_superhero_male.glb"
+source = "quaternius-ubc"
+skeleton = "quaternius-ual65"
+bones = 65
+size = [73.18, 71.64, 11.48]
+tris = 14318
+sha256 = "d17d37769f71b7725ada5b73848a5e5535afb0c6bf6aa6a9cbb76ab069e801a3"
+
+[[character]]
+id = "quaternius.ubc.superhero_female"
+path = "assets/characters/ubc_superhero_female.glb"
+source = "quaternius-ubc"
+skeleton = "quaternius-ual65"
+bones = 65
+size = [65.7, 69.88, 11.92]
+tris = 15060
+sha256 = "b4530b39a18df9f293d0a459a3950aa27d47c9c0814989a8e9930b8af57b25ed"
+
+[[animation_set]]
+id = "quaternius.ual.locomotion"
+path = "assets/animations/ual_locomotion.glb"
+source = "quaternius-ual"
+skeleton = "quaternius-ual65"
+bones = 65
+clips = [{ name = "idle", source = "Idle_Loop", seconds = 2.5 }, { name = "walk_fwd", source = "Walk_Loop", seconds = 1.333 }, { name = "crouch_idle", source = "Crouch_Idle_Loop", seconds = 2.933 }, { name = "crouch_walk_fwd", source = "Crouch_Fwd_Loop", seconds = 2.0 }, { name = "jump_start", source = "Jump_Start", seconds = 1.333 }, { name = "jump_air", source = "Jump_Loop", seconds = 2.5 }, { name = "jump_land", source = "Jump_Land", seconds = 1.267 }]
+sha256 = "9ee37f3888026d86f7d9fc6f51def75e57bf0ea79fd960762cf198c77fdcd546"
+
+[[animation_set]]
+id = "quaternius.ual.combat"
+path = "assets/animations/ual_combat.glb"
+source = "quaternius-ual"
+skeleton = "quaternius-ual65"
+bones = 65
+clips = [{ name = "pistol_idle", source = "Pistol_Idle_Loop", seconds = 1.667 }, { name = "pistol_aim_neutral", source = "Pistol_Aim_Neutral", seconds = 0.167 }, { name = "pistol_aim_up", source = "Pistol_Aim_Up", seconds = 0.167 }, { name = "pistol_aim_down", source = "Pistol_Aim_Down", seconds = 0.167 }, { name = "pistol_shoot", source = "Pistol_Shoot", seconds = 0.633 }, { name = "pistol_reload", source = "Pistol_Reload", seconds = 1.667 }, { name = "hit_chest", source = "Hit_Chest", seconds = 0.333 }, { name = "hit_head", source = "Hit_Head", seconds = 0.433 }, { name = "death", source = "Death01", seconds = 2.4 }, { name = "melee_idle", source = "Sword_Idle", seconds = 1.667 }, { name = "melee_attack", source = "Sword_Attack", seconds = 1.533 }]
+sha256 = "e25799ccc49149c2282f3187daed2b64cd944b37021e1450ec9d3feacff2ba5f"

@@ -1,6 +1,246 @@
 format = 1
-version = "0.1.0"
-data_fingerprint = "a2287ed8eaf25ed3"
+version = "0.3.0"
+data_fingerprint = "ed698c6646e85be4"
+
+[files."assets/animations/ual_combat.glb"]
+size = 1196576
+sha256 = "e25799ccc49149c2282f3187daed2b64cd944b37021e1450ec9d3feacff2ba5f"
+targets = ["client"]
+
+[files."assets/animations/ual_locomotion.glb"]
+size = 1205424
+sha256 = "9ee37f3888026d86f7d9fc6f51def75e57bf0ea79fd960762cf198c77fdcd546"
+targets = ["client"]
+
+[files."assets/characters/ubc_superhero_female.glb"]
+size = 6472436
+sha256 = "b4530b39a18df9f293d0a459a3950aa27d47c9c0814989a8e9930b8af57b25ed"
+targets = ["client"]
+
+[files."assets/characters/ubc_superhero_male.glb"]
+size = 4570884
+sha256 = "d17d37769f71b7725ada5b73848a5e5535afb0c6bf6aa6a9cbb76ab069e801a3"
+targets = ["client"]
+
+[files."assets/environment/architecture/column.glb"]
+size = 10792
+sha256 = "fcab1761ee3e2b867a8748adca2545379af80b2c530625b42d9099ac88d1ea96"
+targets = ["client"]
+
+[files."assets/environment/architecture/column_low.glb"]
+size = 10796
+sha256 = "ce5b736d9a3b07d5acccd408790009e78a27dbfd3666650c8fd60d6a41cf02be"
+targets = ["client"]
+
+[files."assets/environment/architecture/floor_thick.glb"]
+size = 10800
+sha256 = "1cb8738928e5b7a11daa3cbbd9eaeb1389911da8bc35e33cfbd62b9914702aff"
+targets = ["client"]
+
+[files."assets/environment/architecture/shape_slope.glb"]
+size = 10648
+sha256 = "acf68abfdd512b0fe9647ef77316ef4cefbc8cefa3852d2c16a261f879049fb2"
+targets = ["client"]
+
+[files."assets/environment/architecture/stairs.glb"]
+size = 12156
+sha256 = "df318724b3c819d5ff0bf46d1f0dcbe89270299ac39dcd1dcf503448b3203d44"
+targets = ["client"]
+
+[files."assets/environment/architecture/stairs_narrow.glb"]
+size = 12136
+sha256 = "442bd5eb25ed931e72a097fe1b6b3b4e74a1757bf760bc598ccda149b45a5aa4"
+targets = ["client"]
+
+[files."assets/environment/architecture/stairs_small.glb"]
+size = 14316
+sha256 = "7965809a02d94079ad500a19986e00e14f0865e0507b9919ec0c6ee45141c147"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall.glb"]
+size = 10788
+sha256 = "c6ffd16385f057b2d40c7230a3dd2195b2e979de97a9911b108edddd742c3d88"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall_corner.glb"]
+size = 11236
+sha256 = "04463732d0610202f189df1678091b4c6f4b4a9987915b3feb082c7cb0f26ecf"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall_corner_low.glb"]
+size = 11244
+sha256 = "8c129b07f13ec37e29824eb6d256d930ecb5affdc1c2f93caa17a6f4cdaef181"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall_doorway.glb"]
+size = 13888
+sha256 = "da9875ece3637b7a64d64be0728f8205b242e730c1be40923b89bd5177a6a183"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall_doorway_garage.glb"]
+size = 13872
+sha256 = "d5c8f35ac1fa99cbd54c7d28513dbfd57bac839564904bcbca47e5626814edb4"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall_doorway_wide.glb"]
+size = 13868
+sha256 = "1a3673239d55c1e2729885a0749e28e5e86de144d3c7c7a17e3f5d41dd3c572b"
+targets = ["client"]
+
+[files."assets/environment/architecture/wall_low.glb"]
+size = 10792
+sha256 = "1962e2b9bb9ae3a059b7c3f9557b0fa2ff508ee9f0944e9057dc3d75eab42096"
+targets = ["client"]
+
+[files."assets/environment/industrial/building_a.glb"]
+size = 95404
+sha256 = "a5bbc56c428585a768671f07fae497e5efe48ed63c482de9f36232f0c4cc87e7"
+targets = ["client"]
+
+[files."assets/environment/industrial/building_b.glb"]
+size = 115812
+sha256 = "fad52fba6bc01308d5cf713d015e24e83e21a0bd392a463245e6e2048bd5cfc2"
+targets = ["client"]
+
+[files."assets/environment/industrial/building_c.glb"]
+size = 93028
+sha256 = "6be5e442526645723a0677b76e2e965fdbe58748ad2edeb7a33c6977dbc1a59c"
+targets = ["client"]
+
+[files."assets/environment/industrial/chimney_medium.glb"]
+size = 19420
+sha256 = "40bae0d8ab5cb9cb82ca608eafd3d4f13e5b6bc28d81ad8e75bb353897c84851"
+targets = ["client"]
+
+[files."assets/environment/industrial/container_a.glb"]
+size = 29456
+sha256 = "9c5c3f0cf115dc3543e55950b253b213d672ef51cd426dd069a3b5fac2e4c3c4"
+targets = ["client"]
+
+[files."assets/environment/industrial/container_b.glb"]
+size = 30328
+sha256 = "ec65ab2477f71c3c090ef1dc2c9b987214732e00db26d49d9c9cc05dda401bd4"
+targets = ["client"]
+
+[files."assets/environment/industrial/container_c.glb"]
+size = 29456
+sha256 = "5fc258ef70f910923613ad2228d50c8f13734e5c786860a44fd40c9fa15d44bb"
+targets = ["client"]
+
+[files."assets/environment/industrial/detail_tank.glb"]
+size = 24216
+sha256 = "60863409ceaecadc8712724e24b642e9fb5df32f3c3b2a2a7a8c1ec22c6e7d16"
+targets = ["client"]
+
+[files."assets/environment/industrial/detail_tank_large.glb"]
+size = 28008
+sha256 = "19029012622ca33b4add4bb42f0d442aa4809cfc63a17a768ff91035de05a505"
+targets = ["client"]
+
+[files."assets/environment/industrial/water_tower.glb"]
+size = 40264
+sha256 = "ddfb7e8c2c220ccf3eb1d88bda55c92512d3910796b20b1719b99cd889d5229c"
+targets = ["client"]
+
+[files."assets/environment/modular/building_block.glb"]
+size = 9636
+sha256 = "27eb93856738be3663853f4861b90847cbd694e7075395c5a36afd062846ecf9"
+targets = ["client"]
+
+[files."assets/environment/modular/building_corner.glb"]
+size = 9856
+sha256 = "22d253af47394701cf4c3052cc50700cb5a61bee69891dc615d4a95071fc3b4e"
+targets = ["client"]
+
+[files."assets/environment/modular/building_window.glb"]
+size = 10508
+sha256 = "934bdb8f4e863a90ef9df281d6e1f85ff46ec5629e79a573526c27bffd5d07f5"
+targets = ["client"]
+
+[files."assets/environment/modular/roof_flat_border_straight.glb"]
+size = 10528
+sha256 = "285a04e9211e4fa9758bc8cae3dd6e0804af811ec7b53918670c12a855fc189a"
+targets = ["client"]
+
+[files."assets/environment/modular/roof_flat_center.glb"]
+size = 9644
+sha256 = "bede24dbd14fc14c6ed0d7e5235e0c690a9d7620d83abaa44b1fa68edcdcaa4f"
+targets = ["client"]
+
+[files."assets/environment/props/crate.glb"]
+size = 20468
+sha256 = "ff43fc68e4a981231a9f58354f855a33333785f3d77ce20ea475b392c2442df5"
+targets = ["client"]
+
+[files."assets/environment/props/crate_color.glb"]
+size = 20480
+sha256 = "1ebabcb088ff59b97dd7cf0ae254cbb75304be273bf8fac620172aef1d59538a"
+targets = ["client"]
+
+[files."assets/environment/props/ladder.glb"]
+size = 19500
+sha256 = "64c151e3eadce7ca6a0c43416601aaadd7909e0ebceaa16d300eddcac5b61e37"
+targets = ["client"]
+
+[files."assets/environment/props/pipe.glb"]
+size = 10868
+sha256 = "72070b4ded155a4a4a4fae1e8c95e59a54944292a1d03b1c32b41ac528a92afa"
+targets = ["client"]
+
+[files."assets/environment/props/pipe_corner.glb"]
+size = 11472
+sha256 = "cc746eb2ee255309c0f54dd9fb777e2a41037af96ca3e842542f05ac5da82933"
+targets = ["client"]
+
+[files."assets/environment/props/pipe_section.glb"]
+size = 11780
+sha256 = "4b066fc4317fa4450928f67b7ee28709ccfed9ba22852b20b4d72d222e2f58f0"
+targets = ["client"]
+
+[files."assets/environment/props/shape_cube.glb"]
+size = 10800
+sha256 = "0b091d281d22918adfd3a57d1856043e03508e507722889859105a4c14a5d958"
+targets = ["client"]
+
+[files."assets/environment/props/shape_cube_half.glb"]
+size = 10808
+sha256 = "0980dc4b36a5d9874dd659a39a4aeb314c0fd95856f72879878c1193ee47fde8"
+targets = ["client"]
+
+[files."assets/environment/props/shape_cube_rounded.glb"]
+size = 14540
+sha256 = "85b0804e2ee8d556850544fc96810843328ff710e96cd6d197d05edeea7f5c56"
+targets = ["client"]
+
+[files."assets/environment/props/shape_cylinder.glb"]
+size = 11772
+sha256 = "001052c5395b8955af2ddbdb3095e615f1aa6aacff670584dd75bef777715794"
+targets = ["client"]
+
+[files."assets/environment/props/shape_triangular_prism.glb"]
+size = 10608
+sha256 = "83678a0e2ce9ffb12e23cefa6c8562e07789c5ab701535dd50a9f34b561ac21c"
+targets = ["client"]
+
+[files."assets/environment/props/target_a_round.glb"]
+size = 13000
+sha256 = "7b80258c18581cdd8d0d6fae552192a62e25eb58bd0ca51d7c26d7861c9c1006"
+targets = ["client"]
+
+[files."assets/environment/props/target_b_square.glb"]
+size = 13068
+sha256 = "6faf5e9474676dd705c8e4da20ca6a345c1326b081a3414f74d2492406419423"
+targets = ["client"]
+
+[files."catalog/assets.toml"]
+size = 17486
+sha256 = "f4cc468f004ac3a58a0f487737c839bc380f565d1ef703ed12008fd04f26f28a"
+targets = ["client"]
+
+[files."catalog/characters.toml"]
+size = 2391
+sha256 = "f38ad71902d01ce5268f3552afcaa4484192118ae7526feea93f24c782755843"
+targets = ["client"]
 
 [files."configs/materials.toml"]
 size = 2684
@@ -34,6 +274,62 @@ targets = [
     "server",
 ]
 
+[files."licenses/ASSET_SOURCES.toml"]
+size = 2738
+sha256 = "a4a8f852697580e6f745ad491476078119674f49059f1cb1364eb99d58234ab0"
+targets = ["client"]
+
+[files."licenses/kenney-city-kit-industrial.txt"]
+size = 681
+sha256 = "9f9f6bbbec13eb15d1c2d71637f1d8d77524733e0ff4039b387590c16080ee4d"
+targets = ["client"]
+
+[files."licenses/kenney-modular-buildings.txt"]
+size = 693
+sha256 = "bf17bf0d4f1b449bb812b93b869f1cc0263ea12a5e52f32b47003a3b5ce98491"
+targets = ["client"]
+
+[files."licenses/kenney-prototype-kit.txt"]
+size = 689
+sha256 = "fe7fbe6efb4d0d60af934671c185049bf03a4a049a54d31fa2f48dc82e2247fe"
+targets = ["client"]
+
+[files."licenses/quaternius-ual.txt"]
+size = 320
+sha256 = "d77329b05c4c206e76c83285ecdd1e5f2b3df2350ec80657ebdb5a706a0fc0de"
+targets = ["client"]
+
+[files."licenses/quaternius-ubc.txt"]
+size = 784
+sha256 = "e08f717c3cfd999f4b44f2be4522b11a3ac3c0e5b6364b3a8788d25d4c90ff94"
+targets = ["client"]
+
+[files."maps/aim_redline_ps.ron"]
+size = 16989
+sha256 = "bd13e12266c8dbba1e6bbeb9be01ab3dec66ec72bb127cfc2872bedb43eefe7c"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/de_foundry.ron"]
+size = 26463
+sha256 = "e6c491ac8aea53d24497c50aa1ea63319d4bab75d32b071c45042ad2fb8b6f91"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/dressing/aim_redline_ps.ron"]
+size = 9241
+sha256 = "4107255ffd617ca3ed868fe37ee3472988543904972c67656c9451e4246495d1"
+targets = ["client"]
+
+[files."maps/dressing/de_foundry.ron"]
+size = 8526
+sha256 = "97839e0be5a231d4052c70aacd16529098d662cd0256565d794f099b296a7435"
+targets = ["client"]
+
 [files."maps/ps_aim_duel.ron"]
 size = 6096
 sha256 = "2c18e713a6845ba792a0e8b3859193ea187a0bb5f090d61f4f93fe69281de521"
@@ -65,3 +361,13 @@ targets = [
     "client",
     "server",
 ]
+
+[files."maps/thumbs/aim_redline_ps.png"]
+size = 204452
+sha256 = "f64f0339226aea6221f620eb03aefa87d75c3d4aabc950b0ee771455af34d859"
+targets = ["client"]
+
+[files."maps/thumbs/de_foundry.png"]
+size = 223871
+sha256 = "b5a0936979e7d74d37cac63530cd57a09b0b9e895e2389c73612d943a1fe9af1"
+targets = ["client"]

@@ -1,0 +1,61 @@
+# Généré par build_catalog.py.
+
+["kenney-city-kit-industrial"]
+name = "City Kit (Industrial)"
+author = "Kenney"
+url = "https://kenney.nl/assets/city-kit-industrial"
+download_url = "https://opengameart.org/content/city-kit-industrial"
+license = "CC0-1.0"
+version = "2.0"
+retrieved = "2026-11-30"
+archive_sha256 = "5b381164e5760f3830a2dbee43b972deee38b2a695d091b56e238ab2910c96d2"
+modifications = "Import GLB, échelle par asset (conteneurs : 292 u par unité Kenney -> 102 u de haut ; bâtiments et détails : 79), pivot centre-bas, fusion des matériaux, export GLB."
+redistribution = true
+
+["kenney-modular-buildings"]
+name = "Modular Buildings"
+author = "Kenney"
+url = "https://kenney.nl/assets/modular-buildings"
+download_url = "https://opengameart.org/content/modular-buildings"
+license = "CC0-1.0"
+version = "2.1"
+retrieved = "2026-11-30"
+archive_sha256 = "47e1614686b4c0fe55190e88b22ff2b8b10935edf61f37f478a9b6a99477edc6"
+modifications = "Import GLB, échelle 200 u par unité Kenney, pivot centre-bas, fusion des matériaux, export GLB."
+redistribution = true
+
+["kenney-prototype-kit"]
+name = "Prototype Kit"
+author = "Kenney"
+url = "https://kenney.nl/assets/prototype-kit"
+download_url = "https://opengameart.org/content/prototype-kit"
+license = "CC0-1.0"
+version = "1.0"
+retrieved = "2026-11-30"
+archive_sha256 = "213b522fb12bcc9b9ac66c4f7581f7c74623293272212e40a70c39936ad3da95"
+modifications = "Import GLB, échelle de jeu par asset (1 unité Kenney = 72 à 120 u), pivot centre-bas, fusion des matériaux, export GLB, boîtes de collision ajoutées au catalogue."
+redistribution = true
+
+["quaternius-ual"]
+name = "Universal Animation Library [Standard]"
+author = "Quaternius"
+url = "https://quaternius.itch.io/universal-animation-library"
+download_url = "https://quaternius.itch.io/universal-animation-library"
+license = "CC0-1.0"
+version = "Standard (sans root motion)"
+retrieved = "2026-11-30"
+archive_sha256 = "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724"
+modifications = "Import UAL1_Standard.glb, sélection de 18 clips renommés, échelle 39.37 sur os et translations, maillage mannequin retiré, export GLB (animations seules)."
+redistribution = true
+
+["quaternius-ubc"]
+name = "Universal Base Characters [Standard]"
+author = "Quaternius"
+url = "https://quaternius.itch.io/universal-base-characters"
+download_url = "https://quaternius.itch.io/universal-base-characters"
+license = "CC0-1.0"
+version = "Standard"
+retrieved = "2026-11-30"
+archive_sha256 = "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40"
+modifications = "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB."
+redistribution = true

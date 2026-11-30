@@ -49,5 +49,5 @@ SemVer sur `version.txt` (repris dans le manifeste). Une valeur de gameplay modi
 Les releases du client et du serveur embarquent le contenu à la version épinglée.
 
 ## 14. Limites connues
-- Pas encore de textures, modèles ni sons externes : les dossiers `characters/`, `weapons/`, `audio/`… de l'arborescence cible seront créés avec les premiers assets.
-- La séparation client/serveur des fichiers est prête dans le manifeste mais tous les fichiers actuels servent aux deux.
+- Bibliothèque d'assets : `assets/`, `catalog/assets.toml`, `licenses/`, `maps/dressing/`, `maps/thumbs/` sont hachés récursivement (octets bruts) et marqués `client` seul ; `configs/` et `maps/*.ron` restent `client` + `server`. Pipeline : `tools/asset-pipeline/` (Blender 4.2 headless). `ps-content-check` vérifie que chaque entrée du catalogue pointe vers un GLB au bon SHA-256 avec une source CC0/CC-BY redistribuable.
+- Assets importés (CC0) : 42 décors Kenney (prototype-kit, city-kit-industrial, modular-buildings) et personnages/animations Quaternius (squelette commun) ; `weapons/`, `audio/`, `materials/` restent à créer. Les clips Mixamo restent locaux (`docs/mixamo.md`, `assets/animations/local/` ignoré et hors manifeste). Modular SciFi MegaKit téléchargé en cache mais non importé.
