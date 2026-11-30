@@ -19,11 +19,11 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    if cmd == "check" {
-        if let Err(e) = ps_content_check::check_catalog(&root) {
-            eprintln!("asset catalog: {e}");
-            return ExitCode::FAILURE;
-        }
+    if cmd == "check"
+        && let Err(e) = ps_content_check::check_catalog(&root)
+    {
+        eprintln!("asset catalog: {e}");
+        return ExitCode::FAILURE;
     }
     match cmd.as_str() {
         "manifest" => {
