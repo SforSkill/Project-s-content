@@ -361,3 +361,13 @@ targets = [
     "client",
     "server",
 ]
+
+[files."maps/thumbs/aim_redline_ps.png"]
+size = 204452
+sha256 = "f64f0339226aea6221f620eb03aefa87d75c3d4aabc950b0ee771455af34d859"
+targets = ["client"]
+
+[files."maps/thumbs/de_foundry.png"]
+size = 223871
+sha256 = "b5a0936979e7d74d37cac63530cd57a09b0b9e895e2389c73612d943a1fe9af1"
+targets = ["client"]
