@@ -1,6 +1,6 @@
 format = 1
 version = "0.3.0"
-data_fingerprint = "a2287ed8eaf25ed3"
+data_fingerprint = "ed698c6646e85be4"
 
 [files."assets/animations/ual_combat.glb"]
 size = 1196576
@@ -302,6 +302,32 @@ targets = ["client"]
 [files."licenses/quaternius-ubc.txt"]
 size = 784
 sha256 = "e08f717c3cfd999f4b44f2be4522b11a3ac3c0e5b6364b3a8788d25d4c90ff94"
+targets = ["client"]
+
+[files."maps/aim_redline_ps.ron"]
+size = 16989
+sha256 = "bd13e12266c8dbba1e6bbeb9be01ab3dec66ec72bb127cfc2872bedb43eefe7c"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/de_foundry.ron"]
+size = 26463
+sha256 = "e6c491ac8aea53d24497c50aa1ea63319d4bab75d32b071c45042ad2fb8b6f91"
+targets = [
+    "client",
+    "server",
+]
+
+[files."maps/dressing/aim_redline_ps.ron"]
+size = 9241
+sha256 = "4107255ffd617ca3ed868fe37ee3472988543904972c67656c9451e4246495d1"
+targets = ["client"]
+
+[files."maps/dressing/de_foundry.ron"]
+size = 8526
+sha256 = "97839e0be5a231d4052c70aacd16529098d662cd0256565d794f099b296a7435"
 targets = ["client"]
 
 [files."maps/ps_aim_duel.ron"]
