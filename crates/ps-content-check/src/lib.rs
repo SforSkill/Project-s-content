@@ -243,8 +243,8 @@ pub fn check_catalog(root: &Path) -> Result<usize, String> {
         if !a.path.ends_with(".glb") {
             return Err(format!("{}: {} is not a GLB", a.id, a.path));
         }
-        let bytes = std::fs::read(root.join(&a.path))
-            .map_err(|e| format!("{}: {}: {e}", a.id, a.path))?;
+        let bytes =
+            std::fs::read(root.join(&a.path)).map_err(|e| format!("{}: {}: {e}", a.id, a.path))?;
         if hex(&Sha256::digest(&bytes)) != a.sha256 {
             return Err(format!("{}: sha256 mismatch for {}", a.id, a.path));
         }
@@ -253,7 +253,10 @@ pub fn check_catalog(root: &Path) -> Result<usize, String> {
             .get(&a.source)
             .ok_or_else(|| format!("{}: unknown source {}", a.id, a.source))?;
         if !src.redistribution || !(src.license == "CC0-1.0" || src.license.starts_with("CC-BY")) {
-            return Err(format!("{}: source {} is not redistributable", a.id, a.source));
+            return Err(format!(
+                "{}: source {} is not redistributable",
+                a.id, a.source
+            ));
         }
         if !root.join(format!("licenses/{}.txt", a.source)).is_file() {
             return Err(format!("{}: licenses/{}.txt missing", a.id, a.source));
