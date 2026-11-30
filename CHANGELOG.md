@@ -2,6 +2,13 @@
 
 Toutes les versions de `Project-s-content`. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.4.0](https://github.com/SforSkill/Project-s-content/compare/v0.3.0...v0.4.0) (2026-11-30)
+
+
+### Features
+
+* bibliothèque d'assets CC0, cartes Redline et Foundry ([#6](https://github.com/SforSkill/Project-s-content/issues/6)) ([0bef058](https://github.com/SforSkill/Project-s-content/commit/0bef05802c1229520c47f1c742b790fbef250fe6))
+
 ## [0.3.0](https://github.com/SforSkill/Project-s-content/compare/v0.2.0...v0.3.0) (2026-11-28)
 
 
