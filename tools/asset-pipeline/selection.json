@@ -1,0 +1,583 @@
+{
+ "packs": {
+  "kenney-prototype-kit": {
+   "name": "Prototype Kit",
+   "author": "Kenney",
+   "url": "https://kenney.nl/assets/prototype-kit",
+   "mirror": "https://opengameart.org/content/prototype-kit",
+   "license": "CC0-1.0",
+   "version": "1.0",
+   "retrieved": "2026-11-30",
+   "archive": "~/assets-cache/prototype-kit/kenney_prototype-kit.zip",
+   "license_file": "~/assets-cache/prototype-kit/x/License.txt",
+   "models": "~/assets-cache/prototype-kit/x/Models/GLB format",
+   "pkg": "prototype",
+   "modifications": "Import GLB, échelle de jeu par asset (1 unité Kenney = 72 à 120 u), pivot centre-bas, fusion des matériaux, export GLB, boîtes de collision ajoutées au catalogue."
+  },
+  "kenney-city-kit-industrial": {
+   "name": "City Kit (Industrial)",
+   "author": "Kenney",
+   "url": "https://kenney.nl/assets/city-kit-industrial",
+   "mirror": "https://opengameart.org/content/city-kit-industrial",
+   "license": "CC0-1.0",
+   "version": "2.0",
+   "retrieved": "2026-11-30",
+   "archive": "~/assets-cache/city-kit-industrial/kenney_city-kit-industrial_2.0.zip",
+   "license_file": "~/assets-cache/city-kit-industrial/x/License.txt",
+   "models": "~/assets-cache/city-kit-industrial/x/Models/GLB format",
+   "pkg": "industrial",
+   "modifications": "Import GLB, échelle par asset (conteneurs : 292 u par unité Kenney -> 102 u de haut ; bâtiments et détails : 79), pivot centre-bas, fusion des matériaux, export GLB."
+  },
+  "kenney-modular-buildings": {
+   "name": "Modular Buildings",
+   "author": "Kenney",
+   "url": "https://kenney.nl/assets/modular-buildings",
+   "mirror": "https://opengameart.org/content/modular-buildings",
+   "license": "CC0-1.0",
+   "version": "2.1",
+   "retrieved": "2026-11-30",
+   "archive": "~/assets-cache/modular-buildings/kenney_modular-buildings.zip",
+   "license_file": "~/assets-cache/modular-buildings/x/License.txt",
+   "models": "~/assets-cache/modular-buildings/x/Models/GLB format",
+   "pkg": "modular",
+   "modifications": "Import GLB, échelle 200 u par unité Kenney, pivot centre-bas, fusion des matériaux, export GLB."
+  },
+  "quaternius-ual": {
+   "name": "Universal Animation Library [Standard]",
+   "author": "Quaternius",
+   "url": "https://quaternius.itch.io/universal-animation-library",
+   "license": "CC0-1.0",
+   "version": "Standard (sans root motion)",
+   "retrieved": "2026-11-30",
+   "archive": "~/assets-cache/quaternius/ual-standard.zip",
+   "license_file": "~/assets-cache/quaternius/ual/Universal Animation Library[Standard]/License.txt",
+   "modifications": "Import UAL1_Standard.glb, sélection de 18 clips renommés, échelle 39.37 sur os et translations, maillage mannequin retiré, export GLB (animations seules)."
+  },
+  "quaternius-ubc": {
+   "name": "Universal Base Characters [Standard]",
+   "author": "Quaternius",
+   "url": "https://quaternius.itch.io/universal-base-characters",
+   "license": "CC0-1.0",
+   "version": "Standard",
+   "retrieved": "2026-11-30",
+   "archive": "~/assets-cache/universal-base-characters/universal-base-characters-standard.zip",
+   "license_file": "~/assets-cache/universal-base-characters/x/Universal Base Characters[Standard]/License_Standard.txt",
+   "modifications": "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB."
+  }
+ },
+ "assets": [
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall",
+   "category": "architecture",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 120,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall-corner",
+   "category": "architecture",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 120,
+   "yaw": 0,
+   "thick_k": 0.2
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall-low",
+   "category": "architecture",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 90,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall-corner-low",
+   "category": "architecture",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 90,
+   "yaw": 0,
+   "thick_k": 0.2
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall-doorway",
+   "category": "architecture",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 120,
+   "yaw": 0,
+   "boxes_k": [
+    [
+     -0.15,
+     0,
+     -0.5,
+     0.15,
+     1,
+     -0.3
+    ],
+    [
+     -0.15,
+     0,
+     0.3,
+     0.15,
+     1,
+     0.5
+    ],
+    [
+     -0.15,
+     0.8,
+     -0.3,
+     0.15,
+     1,
+     0.3
+    ]
+   ]
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall-doorway-wide",
+   "category": "architecture",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 120,
+   "yaw": 0,
+   "boxes_k": [
+    [
+     -0.15,
+     0,
+     -0.75,
+     0.15,
+     1,
+     -0.5
+    ],
+    [
+     -0.15,
+     0,
+     0.5,
+     0.15,
+     1,
+     0.75
+    ],
+    [
+     -0.15,
+     0.8,
+     -0.5,
+     0.15,
+     1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "wall-doorway-garage",
+   "category": "architecture",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 120,
+   "yaw": 0,
+   "boxes_k": [
+    [
+     -0.15,
+     0,
+     -0.75,
+     0.15,
+     1,
+     -0.55
+    ],
+    [
+     -0.15,
+     0,
+     0.55,
+     0.15,
+     1,
+     0.75
+    ],
+    [
+     -0.15,
+     0.8,
+     -0.55,
+     0.15,
+     1,
+     0.55
+    ]
+   ]
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "column",
+   "category": "architecture",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 120,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "column-low",
+   "category": "architecture",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 90,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "floor-thick",
+   "category": "architecture",
+   "tactical": "floor",
+   "phys_material": "concrete",
+   "scale": 90,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "stairs",
+   "category": "architecture",
+   "tactical": "stairs",
+   "phys_material": "concrete",
+   "scale": 72,
+   "yaw": 90,
+   "steps": 4
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "stairs-narrow",
+   "category": "architecture",
+   "tactical": "stairs",
+   "phys_material": "concrete",
+   "scale": 72,
+   "yaw": 90,
+   "steps": 4
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "stairs-small",
+   "category": "architecture",
+   "tactical": "stairs",
+   "phys_material": "concrete",
+   "scale": 96,
+   "yaw": 90,
+   "steps": 8
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "shape-slope",
+   "category": "architecture",
+   "tactical": "stairs",
+   "phys_material": "concrete",
+   "scale": 72,
+   "yaw": 90,
+   "steps": 4
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "crate",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "crate",
+   "scale": 90,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "crate-color",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "crate",
+   "scale": 90,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "shape-cube",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 96,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "shape-cube-rounded",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 96,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "shape-cylinder",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 96,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "shape-triangular-prism",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 96,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "shape-cube-half",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "concrete",
+   "scale": 96,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "ladder",
+   "category": "props",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 120,
+   "yaw": 0,
+   "collision": "none",
+   "walkable_top": false,
+   "bullets": false
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "pipe",
+   "category": "props",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 120,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "pipe-section",
+   "category": "props",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 120,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "pipe-corner",
+   "category": "props",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 120,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "target-a-round",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "target_orange",
+   "scale": 90,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-prototype-kit",
+   "file": "target-b-square",
+   "category": "props",
+   "tactical": "cover",
+   "phys_material": "target_orange",
+   "scale": 90,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "container-a",
+   "category": "industrial",
+   "tactical": "cover",
+   "phys_material": "metal_thick",
+   "scale": 292,
+   "yaw": 0,
+   "src": "shipping-container-a",
+   "walkable_top": true
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "container-b",
+   "category": "industrial",
+   "tactical": "cover",
+   "phys_material": "metal_thick",
+   "scale": 292,
+   "yaw": 0,
+   "src": "shipping-container-b",
+   "walkable_top": true
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "container-c",
+   "category": "industrial",
+   "tactical": "cover",
+   "phys_material": "metal_thick",
+   "scale": 292,
+   "yaw": 0,
+   "src": "shipping-container-c",
+   "walkable_top": true
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "detail-tank-large",
+   "category": "industrial",
+   "tactical": "cover",
+   "phys_material": "metal_thin",
+   "scale": 79,
+   "yaw": 0
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "detail-tank",
+   "category": "industrial",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 79,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "chimney-medium",
+   "category": "industrial",
+   "tactical": "decor",
+   "phys_material": "concrete",
+   "scale": 79,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "water-tower",
+   "category": "industrial",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 79,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "building-a",
+   "category": "industrial",
+   "tactical": "decor",
+   "phys_material": "concrete",
+   "scale": 79,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "building-b",
+   "category": "industrial",
+   "tactical": "decor",
+   "phys_material": "concrete",
+   "scale": 79,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-city-kit-industrial",
+   "file": "building-c",
+   "category": "industrial",
+   "tactical": "decor",
+   "phys_material": "concrete",
+   "scale": 79,
+   "yaw": 0,
+   "walkable_top": false
+  },
+  {
+   "pack": "kenney-modular-buildings",
+   "file": "building-block",
+   "category": "modular",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 200,
+   "yaw": 0,
+   "collision": "box"
+  },
+  {
+   "pack": "kenney-modular-buildings",
+   "file": "building-corner",
+   "category": "modular",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 200,
+   "yaw": 0,
+   "collision": "box"
+  },
+  {
+   "pack": "kenney-modular-buildings",
+   "file": "building-window",
+   "category": "modular",
+   "tactical": "wall",
+   "phys_material": "concrete",
+   "scale": 200,
+   "yaw": 0,
+   "collision": "box"
+  },
+  {
+   "pack": "kenney-modular-buildings",
+   "file": "roof-flat-center",
+   "category": "modular",
+   "tactical": "floor",
+   "phys_material": "concrete",
+   "scale": 200,
+   "yaw": 0,
+   "collision": "box"
+  },
+  {
+   "pack": "kenney-modular-buildings",
+   "file": "roof-flat-border-straight",
+   "category": "modular",
+   "tactical": "floor",
+   "phys_material": "concrete",
+   "scale": 200,
+   "yaw": 0,
+   "collision": "box"
+  }
+ ],
+ "characters": [
+  {
+   "id": "quaternius.ubc.superhero_male",
+   "kind": "character",
+   "pack": "quaternius-ubc",
+   "path": "assets/characters/ubc_superhero_male.glb"
+  },
+  {
+   "id": "quaternius.ubc.superhero_female",
+   "kind": "character",
+   "pack": "quaternius-ubc",
+   "path": "assets/characters/ubc_superhero_female.glb"
+  },
+  {
+   "id": "quaternius.ual.locomotion",
+   "kind": "animations",
+   "pack": "quaternius-ual",
+   "path": "assets/animations/ual_locomotion.glb"
+  },
+  {
+   "id": "quaternius.ual.combat",
+   "kind": "animations",
+   "pack": "quaternius-ual",
+   "path": "assets/animations/ual_combat.glb"
+  }
+ ]
+}

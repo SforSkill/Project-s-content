@@ -1,0 +1,631 @@
+# Généré par tools/asset-pipeline/build_catalog.py — ne pas éditer à la main.
+
+[[asset]]
+id = "kenney.prototype.wall"
+path = "assets/environment/architecture/wall.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [24, 120, 120]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 12
+sha256 = "c6ffd16385f057b2d40c7230a3dd2195b2e979de97a9911b108edddd742c3d88"
+
+[[asset]]
+id = "kenney.prototype.wall_corner"
+path = "assets/environment/architecture/wall_corner.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [120, 120, 120]
+collision = "boxes"
+boxes = [[-60, 0, -60, 60, 120, -36], [36, 0, -60, 60, 120, 60]]
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 20
+sha256 = "04463732d0610202f189df1678091b4c6f4b4a9987915b3feb082c7cb0f26ecf"
+
+[[asset]]
+id = "kenney.prototype.wall_low"
+path = "assets/environment/architecture/wall_low.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [18, 45, 90]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 12
+sha256 = "1962e2b9bb9ae3a059b7c3f9557b0fa2ff508ee9f0944e9057dc3d75eab42096"
+
+[[asset]]
+id = "kenney.prototype.wall_corner_low"
+path = "assets/environment/architecture/wall_corner_low.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [90, 45, 90]
+collision = "boxes"
+boxes = [[-45, 0, -45, 45, 45, -27], [27, 0, -45, 45, 45, 45]]
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 20
+sha256 = "8c129b07f13ec37e29824eb6d256d930ecb5affdc1c2f93caa17a6f4cdaef181"
+
+[[asset]]
+id = "kenney.prototype.wall_doorway"
+path = "assets/environment/architecture/wall_doorway.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [36, 120, 120]
+collision = "boxes"
+boxes = [[-18, 0, -60, 18, 120, -36], [-18, 0, 36, 18, 120, 60], [-18, 96, -36, 18, 120, 36]]
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 76
+sha256 = "da9875ece3637b7a64d64be0728f8205b242e730c1be40923b89bd5177a6a183"
+
+[[asset]]
+id = "kenney.prototype.wall_doorway_wide"
+path = "assets/environment/architecture/wall_doorway_wide.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [36, 120, 180]
+collision = "boxes"
+boxes = [[-18, 0, -90, 18, 120, -60], [-18, 0, 60, 18, 120, 90], [-18, 96, -60, 18, 120, 60]]
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 76
+sha256 = "1a3673239d55c1e2729885a0749e28e5e86de144d3c7c7a17e3f5d41dd3c572b"
+
+[[asset]]
+id = "kenney.prototype.wall_doorway_garage"
+path = "assets/environment/architecture/wall_doorway_garage.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [36, 120, 180]
+collision = "boxes"
+boxes = [[-18, 0, -90, 18, 120, -66], [-18, 0, 66, 18, 120, 90], [-18, 96, -66, 18, 120, 66]]
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 76
+sha256 = "d5c8f35ac1fa99cbd54c7d28513dbfd57bac839564904bcbca47e5626814edb4"
+
+[[asset]]
+id = "kenney.prototype.column"
+path = "assets/environment/architecture/column.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [24, 120, 24]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 12
+sha256 = "fcab1761ee3e2b867a8748adca2545379af80b2c530625b42d9099ac88d1ea96"
+
+[[asset]]
+id = "kenney.prototype.column_low"
+path = "assets/environment/architecture/column_low.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [18, 45, 18]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 12
+sha256 = "ce5b736d9a3b07d5acccd408790009e78a27dbfd3666650c8fd60d6a41cf02be"
+
+[[asset]]
+id = "kenney.prototype.floor_thick"
+path = "assets/environment/architecture/floor_thick.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [90, 18, 90]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "floor"
+tris = 12
+sha256 = "1cb8738928e5b7a11daa3cbbd9eaeb1389911da8bc35e33cfbd62b9914702aff"
+
+[[asset]]
+id = "kenney.prototype.stairs"
+path = "assets/environment/architecture/stairs.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [72, 72, 72]
+collision = "boxes"
+boxes = [[-36, 0, 18, 36, 18, 36], [-36, 0, 0, 36, 36, 18], [-36, 0, -18, 36, 54, 0], [-36, 0, -36, 36, 72, -18]]
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "stairs"
+tris = 36
+sha256 = "df318724b3c819d5ff0bf46d1f0dcbe89270299ac39dcd1dcf503448b3203d44"
+
+[[asset]]
+id = "kenney.prototype.stairs_narrow"
+path = "assets/environment/architecture/stairs_narrow.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [36, 72, 72]
+collision = "boxes"
+boxes = [[-18, 0, 18, 18, 18, 36], [-18, 0, 0, 18, 36, 18], [-18, 0, -18, 18, 54, 0], [-18, 0, -36, 18, 72, -18]]
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "stairs"
+tris = 36
+sha256 = "442bd5eb25ed931e72a097fe1b6b3b4e74a1757bf760bc598ccda149b45a5aa4"
+
+[[asset]]
+id = "kenney.prototype.stairs_small"
+path = "assets/environment/architecture/stairs_small.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [96, 96, 96]
+collision = "boxes"
+boxes = [[-48, 0, 36, 48, 12, 48], [-48, 0, 24, 48, 24, 36], [-48, 0, 12, 48, 36, 24], [-48, 0, 0, 48, 48, 12], [-48, 0, -12, 48, 60, 0], [-48, 0, -24, 48, 72, -12], [-48, 0, -36, 48, 84, -24], [-48, 0, -48, 48, 96, -36]]
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "stairs"
+tris = 68
+sha256 = "7965809a02d94079ad500a19986e00e14f0865e0507b9919ec0c6ee45141c147"
+
+[[asset]]
+id = "kenney.prototype.shape_slope"
+path = "assets/environment/architecture/shape_slope.glb"
+category = "environment/architecture"
+source = "kenney-prototype-kit"
+size = [72, 72, 72]
+collision = "boxes"
+boxes = [[-36, 0, 18, 36, 18, 36], [-36, 0, 0, 36, 36, 18], [-36, 0, -18, 36, 54, 0], [-36, 0, -36, 36, 72, -18]]
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "stairs"
+tris = 8
+sha256 = "acf68abfdd512b0fe9647ef77316ef4cefbc8cefa3852d2c16a261f879049fb2"
+
+[[asset]]
+id = "kenney.prototype.crate"
+path = "assets/environment/props/crate.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [45, 45, 45]
+collision = "box"
+boxes = []
+phys_material = "crate"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 204
+sha256 = "ff43fc68e4a981231a9f58354f855a33333785f3d77ce20ea475b392c2442df5"
+
+[[asset]]
+id = "kenney.prototype.crate_color"
+path = "assets/environment/props/crate_color.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [45, 45, 45]
+collision = "box"
+boxes = []
+phys_material = "crate"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 204
+sha256 = "1ebabcb088ff59b97dd7cf0ae254cbb75304be273bf8fac620172aef1d59538a"
+
+[[asset]]
+id = "kenney.prototype.shape_cube"
+path = "assets/environment/props/shape_cube.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [96, 96, 96]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 12
+sha256 = "0b091d281d22918adfd3a57d1856043e03508e507722889859105a4c14a5d958"
+
+[[asset]]
+id = "kenney.prototype.shape_cube_rounded"
+path = "assets/environment/props/shape_cube_rounded.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [96, 96, 96]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 204
+sha256 = "85b0804e2ee8d556850544fc96810843328ff710e96cd6d197d05edeea7f5c56"
+
+[[asset]]
+id = "kenney.prototype.shape_cylinder"
+path = "assets/environment/props/shape_cylinder.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [96, 96, 96]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 44
+sha256 = "001052c5395b8955af2ddbdb3095e615f1aa6aacff670584dd75bef777715794"
+
+[[asset]]
+id = "kenney.prototype.shape_triangular_prism"
+path = "assets/environment/props/shape_triangular_prism.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [96, 96, 96]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 8
+sha256 = "83678a0e2ce9ffb12e23cefa6c8562e07789c5ab701535dd50a9f34b561ac21c"
+
+[[asset]]
+id = "kenney.prototype.shape_cube_half"
+path = "assets/environment/props/shape_cube_half.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [96, 48, 96]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 12
+sha256 = "0980dc4b36a5d9874dd659a39a4aeb314c0fd95856f72879878c1193ee47fde8"
+
+[[asset]]
+id = "kenney.prototype.ladder"
+path = "assets/environment/props/ladder.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [18, 120, 66]
+collision = "none"
+boxes = []
+phys_material = "metal_thin"
+bullets = false
+walkable_top = false
+tactical = "decor"
+tris = 224
+sha256 = "64c151e3eadce7ca6a0c43416601aaadd7909e0ebceaa16d300eddcac5b61e37"
+
+[[asset]]
+id = "kenney.prototype.pipe"
+path = "assets/environment/props/pipe.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [24, 120, 20.78]
+collision = "box"
+boxes = []
+phys_material = "metal_thin"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 20
+sha256 = "72070b4ded155a4a4a4fae1e8c95e59a54944292a1d03b1c32b41ac528a92afa"
+
+[[asset]]
+id = "kenney.prototype.pipe_section"
+path = "assets/environment/props/pipe_section.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [36, 120, 31.18]
+collision = "box"
+boxes = []
+phys_material = "metal_thin"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 40
+sha256 = "4b066fc4317fa4450928f67b7ee28709ccfed9ba22852b20b4d72d222e2f58f0"
+
+[[asset]]
+id = "kenney.prototype.pipe_corner"
+path = "assets/environment/props/pipe_corner.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [24, 60, 60]
+collision = "none"
+boxes = []
+phys_material = "metal_thin"
+bullets = false
+walkable_top = false
+tactical = "decor"
+tris = 48
+sha256 = "cc746eb2ee255309c0f54dd9fb777e2a41037af96ca3e842542f05ac5da82933"
+
+[[asset]]
+id = "kenney.prototype.target_a_round"
+path = "assets/environment/props/target_a_round.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [11.16, 44.64, 44.64]
+collision = "box"
+boxes = []
+phys_material = "target_orange"
+bullets = true
+walkable_top = false
+tactical = "cover"
+tris = 76
+sha256 = "7b80258c18581cdd8d0d6fae552192a62e25eb58bd0ca51d7c26d7861c9c1006"
+
+[[asset]]
+id = "kenney.prototype.target_b_square"
+path = "assets/environment/props/target_b_square.glb"
+category = "environment/props"
+source = "kenney-prototype-kit"
+size = [11.16, 44.64, 44.64]
+collision = "box"
+boxes = []
+phys_material = "target_orange"
+bullets = true
+walkable_top = false
+tactical = "cover"
+tris = 76
+sha256 = "6faf5e9474676dd705c8e4da20ca6a345c1326b081a3414f74d2492406419423"
+
+[[asset]]
+id = "kenney.industrial.container_a"
+path = "assets/environment/industrial/container_a.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [108.8, 101.64, 240.2]
+collision = "box"
+boxes = []
+phys_material = "metal_thick"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 402
+sha256 = "9c5c3f0cf115dc3543e55950b253b213d672ef51cd426dd069a3b5fac2e4c3c4"
+
+[[asset]]
+id = "kenney.industrial.container_b"
+path = "assets/environment/industrial/container_b.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [108.8, 101.64, 240.2]
+collision = "box"
+boxes = []
+phys_material = "metal_thick"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 402
+sha256 = "ec65ab2477f71c3c090ef1dc2c9b987214732e00db26d49d9c9cc05dda401bd4"
+
+[[asset]]
+id = "kenney.industrial.container_c"
+path = "assets/environment/industrial/container_c.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [108.8, 101.64, 240.2]
+collision = "box"
+boxes = []
+phys_material = "metal_thick"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 402
+sha256 = "5fc258ef70f910923613ad2228d50c8f13734e5c786860a44fd40c9fa15d44bb"
+
+[[asset]]
+id = "kenney.industrial.detail_tank_large"
+path = "assets/environment/industrial/detail_tank_large.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [119.16, 75.97, 130.22]
+collision = "box"
+boxes = []
+phys_material = "metal_thin"
+bullets = true
+walkable_top = true
+tactical = "cover"
+tris = 566
+sha256 = "19029012622ca33b4add4bb42f0d442aa4809cfc63a17a768ff91035de05a505"
+
+[[asset]]
+id = "kenney.industrial.detail_tank"
+path = "assets/environment/industrial/detail_tank.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [66.99, 32.81, 40.71]
+collision = "box"
+boxes = []
+phys_material = "metal_thin"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 310
+sha256 = "60863409ceaecadc8712724e24b642e9fb5df32f3c3b2a2a7a8c1ec22c6e7d16"
+
+[[asset]]
+id = "kenney.industrial.chimney_medium"
+path = "assets/environment/industrial/chimney_medium.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [35.55, 152.07, 35.55]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 160
+sha256 = "40bae0d8ab5cb9cb82ca608eafd3d4f13e5b6bc28d81ad8e75bb353897c84851"
+
+[[asset]]
+id = "kenney.industrial.water_tower"
+path = "assets/environment/industrial/water_tower.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [67.33, 169.19, 65.71]
+collision = "box"
+boxes = []
+phys_material = "metal_thin"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 968
+sha256 = "ddfb7e8c2c220ccf3eb1d88bda55c92512d3910796b20b1719b99cd889d5229c"
+
+[[asset]]
+id = "kenney.industrial.building_a"
+path = "assets/environment/industrial/building_a.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [164.6, 116.13, 98.12]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 2046
+sha256 = "a5bbc56c428585a768671f07fae497e5efe48ed63c482de9f36232f0c4cc87e7"
+
+[[asset]]
+id = "kenney.industrial.building_b"
+path = "assets/environment/industrial/building_b.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [164.6, 116.13, 99.7]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 2422
+sha256 = "fad52fba6bc01308d5cf713d015e24e83e21a0bd392a463245e6e2048bd5cfc2"
+
+[[asset]]
+id = "kenney.industrial.building_c"
+path = "assets/environment/industrial/building_c.glb"
+category = "environment/industrial"
+source = "kenney-city-kit-industrial"
+size = [148.2, 98.75, 166.53]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "decor"
+tris = 1926
+sha256 = "6be5e442526645723a0677b76e2e965fdbe58748ad2edeb7a33c6977dbc1a59c"
+
+[[asset]]
+id = "kenney.modular.building_block"
+path = "assets/environment/modular/building_block.glb"
+category = "environment/modular"
+source = "kenney-modular-buildings"
+size = [200, 125, 200]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 12
+sha256 = "27eb93856738be3663853f4861b90847cbd694e7075395c5a36afd062846ecf9"
+
+[[asset]]
+id = "kenney.modular.building_corner"
+path = "assets/environment/modular/building_corner.glb"
+category = "environment/modular"
+source = "kenney-modular-buildings"
+size = [200, 125, 200]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 16
+sha256 = "22d253af47394701cf4c3052cc50700cb5a61bee69891dc615d4a95071fc3b4e"
+
+[[asset]]
+id = "kenney.modular.building_window"
+path = "assets/environment/modular/building_window.glb"
+category = "environment/modular"
+source = "kenney-modular-buildings"
+size = [200, 125, 200]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = false
+tactical = "wall"
+tris = 28
+sha256 = "934bdb8f4e863a90ef9df281d6e1f85ff46ec5629e79a573526c27bffd5d07f5"
+
+[[asset]]
+id = "kenney.modular.roof_flat_center"
+path = "assets/environment/modular/roof_flat_center.glb"
+category = "environment/modular"
+source = "kenney-modular-buildings"
+size = [200, 21.25, 200]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "floor"
+tris = 12
+sha256 = "bede24dbd14fc14c6ed0d7e5235e0c690a9d7620d83abaa44b1fa68edcdcaa4f"
+
+[[asset]]
+id = "kenney.modular.roof_flat_border_straight"
+path = "assets/environment/modular/roof_flat_border_straight.glb"
+category = "environment/modular"
+source = "kenney-modular-buildings"
+size = [200, 42.5, 200]
+collision = "box"
+boxes = []
+phys_material = "concrete"
+bullets = true
+walkable_top = true
+tactical = "floor"
+tris = 28
+sha256 = "285a04e9211e4fa9758bc8cae3dd6e0804af811ec7b53918670c12a855fc189a"
