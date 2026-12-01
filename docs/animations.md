@@ -15,7 +15,13 @@ Les translations d'animation sont mises à l'échelle (bassin ≈ 36 u au repos)
 Mapping `nom du jeu <- clip UAL` : idle<-Idle_Loop, walk_fwd<-Walk_Loop, crouch_idle<-Crouch_Idle_Loop,
 crouch_walk_fwd<-Crouch_Fwd_Loop, jump_start<-Jump_Start, jump_air<-Jump_Loop (sert de chute), jump_land<-Jump_Land,
 pistol_*<-Pistol_*, hit_*<-Hit_*, death<-Death01, melee_idle<-Sword_Idle, melee_attack<-Sword_Attack.
-Durées exactes dans `catalog/characters.toml`. `Sprint_Loop`, `Jog_Fwd_Loop` et `Roll` sont volontairement exclus.
+Durées exactes dans `catalog/characters.toml`.
+
+`assets/animations/clips/*.ron` : jump_land, hit_chest et death échantillonnés pour le rig procédural du moteur
+(bras FPS, personnages de repli), en points clés (bassin, rotations du tronc, extrémités et coudes/genoux) que le moteur
+re-résout avec sa propre IK : longueurs d'os et hitboxes inchangées. Regénération :
+`blender -b --python tools/asset-pipeline/retarget_ual.py -- assets/animations/ual_combat.glb <dossier> hit_chest death`
+(idem `ual_locomotion.glb jump_land`), puis `cargo run -p ps-content-check -- manifest`. `Sprint_Loop`, `Jog_Fwd_Loop` et `Roll` sont volontairement exclus.
 
 ## Manques (aucun clip fabriqué)
 Marche 8 directions (seul l'avant existe : strafe/arrière à fournir par blend ou par UAL2), marche silencieuse,

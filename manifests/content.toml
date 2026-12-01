@@ -1,6 +1,21 @@
 format = 1
-version = "0.3.0"
+version = "0.4.0"
 data_fingerprint = "ed698c6646e85be4"
+
+[files."assets/animations/clips/death.ron"]
+size = 39908
+sha256 = "5e7cb3816a49b4211c2f1121c35419506adf286fa5c2b9d1bc497e53a7c79d12"
+targets = ["client"]
+
+[files."assets/animations/clips/hit_chest.ron"]
+size = 5939
+sha256 = "d851c8e9189266b2c3c95dc2ac8e8e92d7e8ee2e333597c9ef9dda366a55aa76"
+targets = ["client"]
+
+[files."assets/animations/clips/jump_land.ron"]
+size = 21024
+sha256 = "aca63b6390dd35c64fd3e71ec31f490552e809a77749e54e2487907d82fedc98"
+targets = ["client"]
 
 [files."assets/animations/ual_combat.glb"]
 size = 1196576
