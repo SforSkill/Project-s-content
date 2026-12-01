@@ -225,7 +225,8 @@ def ron_clip(c):
     for f in c["frames"]:
         l = ",".join(f"(end:{a(x['end'])},mid:{a(x['mid'])},rot:{a(x['rot'])})" for x in f["l"])
         r = ",".join(a(x) for x in f["r"])
-        lines.append(f"(p:{a(f['p'])},r:[{r}],l:[{l}]),")
+        # fixed-size arrays are tuples in RON
+        lines.append(f"(p:{a(f['p'])},r:({r}),l:({l})),")
     lines.append("])")
     return "\n".join(lines) + "\n"
 

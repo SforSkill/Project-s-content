@@ -4,17 +4,17 @@ data_fingerprint = "ed698c6646e85be4"
 
 [files."assets/animations/clips/death.ron"]
 size = 39908
-sha256 = "5e7cb3816a49b4211c2f1121c35419506adf286fa5c2b9d1bc497e53a7c79d12"
+sha256 = "6f6217c0b6c92094826538ae94a0e84f1fc97d79be606d7ed3482670a1eed7d0"
 targets = ["client"]
 
 [files."assets/animations/clips/hit_chest.ron"]
 size = 5939
-sha256 = "d851c8e9189266b2c3c95dc2ac8e8e92d7e8ee2e333597c9ef9dda366a55aa76"
+sha256 = "d84174948f8fe4cf341d620c9a08d41f1b60a269676f0a8c0deb7b95420c2c0f"
 targets = ["client"]
 
 [files."assets/animations/clips/jump_land.ron"]
 size = 21024
-sha256 = "aca63b6390dd35c64fd3e71ec31f490552e809a77749e54e2487907d82fedc98"
+sha256 = "9ffbd260adb424eae7357c9e41a0c51386e38fbe8e40423b7416f2b865ab0e8d"
 targets = ["client"]
 
 [files."assets/animations/ual_combat.glb"]
