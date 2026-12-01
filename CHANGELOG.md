@@ -2,6 +2,13 @@
 
 Toutes les versions de `Project-s-content`. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.5.0](https://github.com/SforSkill/Project-s-content/compare/v0.4.0...v0.5.0) (2026-12-01)
+
+
+### Features
+
+* **animations:** clips UAL retargetés pour le rig procédural ([#8](https://github.com/SforSkill/Project-s-content/issues/8)) ([0eafec7](https://github.com/SforSkill/Project-s-content/commit/0eafec77ec5cede378d7b5cb6190f7c9f7150523))
+
 ## [0.4.0](https://github.com/SforSkill/Project-s-content/compare/v0.3.0...v0.4.0) (2026-11-30)
 
 
