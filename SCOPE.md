@@ -11,6 +11,7 @@ Fournir le contenu versionné du jeu : valeurs de gameplay et cartes, avec un ma
 | `configs/materials.toml` | Matériaux physiques (pénétration, son, couleur) |
 | `configs/rules.toml` | Profils de match (MR15 compétitif officiel, MR12, MR16, duel, deathmatch, entraînement) |
 | `maps/*.ron` | Cartes **générées** par `tools/ps-mapgen` (collisions, zones, spawns, navigation des bots) |
+| `site/*.toml` | Textes FR/EN et captures des armes et des cartes pour le site web, hors manifeste : jamais livrés avec le jeu |
 | `manifests/content.toml` | Taille, SHA-256 et destinataires (`client`, `server`) de chaque fichier, empreinte `GameData::fingerprint()` |
 | `crates/ps-content-check` | Validation : chargement par la simulation épinglée, tests des valeurs livrées, manifeste à jour |
 | `tools/ps-mapgen` | Génération des cartes originales à partir du code |

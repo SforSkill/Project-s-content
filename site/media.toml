@@ -1,0 +1,30 @@
+[weapons]
+rifle = "redline-vue-fps"
+sniper_heavy = "poses-epaulees-inspection"
+sniper_light = "poses-procedurales"
+pistol = "poses-epaulees-inspection"
+knife = "personnages-mouvement"
+
+[maps.de_foundry]
+status = "in_development"
+gallery = ["foundry-site-a", "foundry-site-b", "foundry-mid", "foundry-en-partie"]
+
+[maps.aim_redline_ps]
+status = "available"
+gallery = ["redline-duel", "redline-vue-fps"]
+
+[maps.ps_citadel]
+status = "available"
+gallery = []
+
+[maps.ps_aim_duel]
+status = "available"
+gallery = []
+
+[maps.ps_duel_lab]
+status = "available"
+gallery = []
+
+[maps.ps_training_lab]
+status = "available"
+gallery = []

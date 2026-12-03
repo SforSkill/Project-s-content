@@ -1,0 +1,95 @@
+[weapons.knife]
+name = "Knife"
+role = "always carried"
+capture = "Characters in motion (character demo)."
+
+[weapons.pistol]
+role = "starting sidearm"
+capture = "Shouldered poses and weapon inspection (character demo)."
+
+[weapons.smg]
+role = "low cost, high kill reward"
+
+[weapons.rifle]
+role = "the reference rifle"
+capture = "Redline, first-person view with the viewmodel."
+
+[weapons.sniper_light]
+role = "one-shot to the head, mobile"
+capture = "Procedural poses (character demo)."
+
+[weapons.sniper_heavy]
+role = "one-shot to the body, slow"
+capture = "Shouldered poses and weapon inspection (character demo)."
+
+[weapons.flash]
+name = "Flash"
+role = "blinds"
+
+[weapons.smoke]
+name = "Smoke"
+role = "hybrid voxel smoke, opened by an HE"
+
+[weapons.molotov]
+name = "Molotov"
+role = "area denial"
+
+[weapons.he]
+name = "HE grenade"
+role = "explosive damage"
+
+[maps.de_foundry]
+summary = "Original bomb map: raised site A, site B with a mezzanine, three lanes and a mid around a furnace."
+description = "An original bomb map with two sites: A raised by 32 units, B with a mezzanine at 96 units. Three lanes (long A, mid, B tunnel) meet around a furnace with a catwalk, with a garage and penetrable window and sheet metal."
+points = [
+    "Attackers reach the sites in 10–13 s, defenders in 4–6 s at 250 u/s.",
+    "The window and the sheet metal can be shot through.",
+    "Dressed with GLB props; collisions are generated from the same catalog.",
+]
+
+[maps.ps_citadel]
+summary = "Competitive map with two bomb sites, buy zones, long and short routes, penetrable walls."
+description = "The first competitive map of Project S: two bomb sites, buy zones, long and short routes and penetrable walls. It is the map used by the automated 5 v 5 runs."
+points = [
+    "Attackers reach A in 12.9 s and B in 14.8 s.",
+    "A test checks that bots can reach both sites from both spawns.",
+    "Shrunk from 4096 to 3072 units to fit the player.",
+]
+
+[maps.aim_redline_ps]
+summary = "Symmetric industrial arena: containers, crates, a catwalk at 96 units and a red center line."
+description = "A symmetric industrial arena of 2304 × 3072 units, with central symmetry checked by a test: containers, crates, a catwalk at 96 units and a red line across the middle."
+points = [
+    "Central symmetry is verified by a test.",
+    "Bots play a fixed-seed match on it without staying at spawn.",
+]
+
+[maps.ps_aim_duel]
+summary = "Long, narrow 1 v 1 arena with a long sightline and symmetric low cover."
+description = "A long and narrow 1 v 1 arena: a long sightline between spawns, symmetric low cover and red floor lines marking the middle and the lanes."
+points = [
+    "Spawns 2400 units apart.",
+]
+
+[maps.ps_duel_lab]
+summary = "1 v 1 arena used by the network tests and the lab."
+description = "A 1 v 1 arena used by the network tests and the network lab."
+points = [
+    "Spawns 2200 units apart.",
+]
+
+[maps.ps_training_lab]
+summary = "Shooting range with targets and one wall of each material to test penetration."
+description = "A shooting range with targets from 10 to 40 meters and one wall of each material, to see penetration for yourself."
+points = [
+    "Targets from 10 to 40 meters.",
+    "One wall per material from materials.toml.",
+]
+
+[gallery]
+foundry-site-a = "Foundry, bomb site A."
+foundry-site-b = "Foundry, bomb site B."
+foundry-mid = "Foundry, mid around the furnace."
+foundry-en-partie = "Foundry, round in progress with bots."
+redline-duel = "Redline, duel lane."
+redline-vue-fps = "Redline, first-person view."
