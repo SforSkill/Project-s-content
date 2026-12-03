@@ -124,6 +124,15 @@ pub struct MapMeta {
     pub thumbnail: String,
 }
 
+/// Looping ambient sound of the map (client only): a WAV under the content folder.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Ambience {
+    /// Path relative to the content folder, e.g. `assets/audio/kovna_ambience.wav`.
+    pub sound: String,
+    /// Linear gain before the player's ambience volume, 0..1.
+    pub volume: f32,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MapDressing {
     pub map: String,
@@ -131,6 +140,9 @@ pub struct MapDressing {
     pub lighting: Lighting,
     pub props: Vec<PropPlacement>,
     pub meta: MapMeta,
+    /// Absent from the file when the map has none (older clients ignore it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ambience: Option<Ambience>,
 }
 
 #[cfg(test)]

@@ -36,6 +36,14 @@ archive_sha256 = "213b522fb12bcc9b9ac66c4f7581f7c74623293272212e40a70c39936ad3da
 modifications = "Import GLB, échelle de jeu par asset (1 unité Kenney = 72 à 120 u), pivot centre-bas, fusion des matériaux, export GLB, boîtes de collision ajoutées au catalogue."
 redistribution = true
 
+["kovna"]
+name = "Kovna — kit de la carte de_kovna"
+author = "SforSkill (Projet S)"
+license = "LicenseRef-Projet-S"
+tool = "Creative Factory (Blender 5.2, MaterialCraft), scripts docs/kovna/props"
+modifications = "Créations originales : scripts Blender procéduraux et matériaux MaterialCraft kv_* ; textures réduites à 256 px par tools/asset-pipeline/shrink_glb.py."
+redistribution = true
+
 ["quaternius-ual"]
 name = "Universal Animation Library [Standard]"
 author = "Quaternius"

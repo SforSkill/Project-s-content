@@ -9,6 +9,10 @@ knife = "personnages-mouvement"
 status = "in_development"
 gallery = ["foundry-site-a", "foundry-site-b", "foundry-mid", "foundry-en-partie"]
 
+[maps.de_kovna]
+status = "in_development"
+gallery = ["kovna-site-a", "kovna-site-b", "kovna-mid", "kovna-vue-generale"]
+
 [maps.aim_redline_ps]
 status = "available"
 gallery = ["redline-duel", "redline-vue-fps"]
