@@ -1,6 +1,6 @@
 format = 1
-version = "0.4.0"
-data_fingerprint = "ed698c6646e85be4"
+version = "0.5.0"
+data_fingerprint = "76d63738b49607bf"
 
 [files."assets/animations/clips/death.ron"]
 size = 39908
@@ -25,6 +25,16 @@ targets = ["client"]
 [files."assets/animations/ual_locomotion.glb"]
 size = 1205424
 sha256 = "9ee37f3888026d86f7d9fc6f51def75e57bf0ea79fd960762cf198c77fdcd546"
+targets = ["client"]
+
+[files."assets/audio/kovna_ambience.wav"]
+size = 1411244
+sha256 = "5c322f3118c61bb96f2e12231098daf6800a7b02b80344bded619ced2409b4a3"
+targets = ["client"]
+
+[files."assets/characters/liquid_male.glb"]
+size = 2515068
+sha256 = "c456daa8d7c494513bbb89ec262cdf0dfba319537cf3f6072927db8972e3d637"
 targets = ["client"]
 
 [files."assets/characters/ubc_superhero_female.glb"]
@@ -157,6 +167,66 @@ size = 40264
 sha256 = "ddfb7e8c2c220ccf3eb1d88bda55c92512d3910796b20b1719b99cd889d5229c"
 targets = ["client"]
 
+[files."assets/environment/kovna/birch.glb"]
+size = 21184
+sha256 = "5da918044b1475d32024b55defee77048549dac0a47e3cdc545c31ded5617b3c"
+targets = ["client"]
+
+[files."assets/environment/kovna/chimney.glb"]
+size = 601624
+sha256 = "e25af00e12bd5f2af16f1f47fe085ee3b0e5e992a982e941fa3e6cbbc6450d69"
+targets = ["client"]
+
+[files."assets/environment/kovna/crate_low.glb"]
+size = 123960
+sha256 = "df74ea301af902f8caea282e9e727c01163650d69524b083618413bcf43ab137"
+targets = ["client"]
+
+[files."assets/environment/kovna/crate_tall.glb"]
+size = 132572
+sha256 = "1bdf1325ef069c6928297f074dd034be5159b76b2bb90b377794048d6a25f4a1"
+targets = ["client"]
+
+[files."assets/environment/kovna/drums.glb"]
+size = 301548
+sha256 = "91bff9c6439bd3faf195397ee1a1e5de2e746612c31219e71a31e18c87d12338"
+targets = ["client"]
+
+[files."assets/environment/kovna/kiln.glb"]
+size = 597288
+sha256 = "37c83987be8c315bc456b0c14e988f8c21877ed3865dc4feab7e1ee61baf293a"
+targets = ["client"]
+
+[files."assets/environment/kovna/pipe_run.glb"]
+size = 297568
+sha256 = "d273e400898052350dbf21d1beeec73fddd3a0e1388e9d1ffd7b41e86e58c1f2"
+targets = ["client"]
+
+[files."assets/environment/kovna/sign_a.glb"]
+size = 6956
+sha256 = "6338d06b7f536c3a98cc617a489a05cc5b9049f9a42f905c77f0c6a7106f6758"
+targets = ["client"]
+
+[files."assets/environment/kovna/sign_b.glb"]
+size = 21748
+sha256 = "b7bea83f93f997579dbfe52e49d48eff6fe76516131cb3ecfdcd118ecc34fb73"
+targets = ["client"]
+
+[files."assets/environment/kovna/silo.glb"]
+size = 562780
+sha256 = "844ac4d99f503f908412d54f3faf69c50f7206e70d2a3f2378a81555a3179b25"
+targets = ["client"]
+
+[files."assets/environment/kovna/truss.glb"]
+size = 301464
+sha256 = "153bb8ec87a92c2fd5a6bb4b4b71ec88ca56dc087382af4423b2207d728b3b69"
+targets = ["client"]
+
+[files."assets/environment/kovna/weeds.glb"]
+size = 9720
+sha256 = "128be9d7a55489ac008abe0662aec6c313111206dbb5f2588430d3cb95936dbb"
+targets = ["client"]
+
 [files."assets/environment/modular/building_block.glb"]
 size = 9636
 sha256 = "27eb93856738be3663853f4861b90847cbd694e7075395c5a36afd062846ecf9"
@@ -247,14 +317,29 @@ size = 13068
 sha256 = "6faf5e9474676dd705c8e4da20ca6a345c1326b081a3414f74d2492406419423"
 targets = ["client"]
 
+[files."assets/weapons/SOURCES.md"]
+size = 1862
+sha256 = "9caa69bfc274f974a870f6161ffd4b7c27953af94686ae1eaf98433f3361253a"
+targets = ["client"]
+
+[files."assets/weapons/flash.glb"]
+size = 118872
+sha256 = "fe54832d6df08ccd42da472549c0e27a34751c1eb47c1a5b1fceae19453a0528"
+targets = ["client"]
+
+[files."assets/weapons/rifle.glb"]
+size = 2416136
+sha256 = "55b36891815673f161faaf2eefe96a6e9c2e87db2803e31648b7928f093ec7bc"
+targets = ["client"]
+
 [files."catalog/assets.toml"]
-size = 17486
-sha256 = "f4cc468f004ac3a58a0f487737c839bc380f565d1ef703ed12008fd04f26f28a"
+size = 21628
+sha256 = "52a19dc070eed13b6a4633aa9fdf820493d56a2349028e8686b00b0f76a71511"
 targets = ["client"]
 
 [files."catalog/characters.toml"]
-size = 2391
-sha256 = "f38ad71902d01ce5268f3552afcaa4484192118ae7526feea93f24c782755843"
+size = 2662
+sha256 = "a6399eb3dba7c8eb6ef86027191bcb1d053cec4a7f5a8235b1230d9554090759"
 targets = ["client"]
 
 [files."configs/materials.toml"]
@@ -290,8 +375,8 @@ targets = [
 ]
 
 [files."licenses/ASSET_SOURCES.toml"]
-size = 2738
-sha256 = "a4a8f852697580e6f745ad491476078119674f49059f1cb1364eb99d58234ab0"
+size = 3327
+sha256 = "756dbc220005c1ad40f572477707f43c7dcf4655377b3cf83b09e271a95b829c"
 targets = ["client"]
 
 [files."licenses/kenney-city-kit-industrial.txt"]
@@ -307,6 +392,11 @@ targets = ["client"]
 [files."licenses/kenney-prototype-kit.txt"]
 size = 689
 sha256 = "fe7fbe6efb4d0d60af934671c185049bf03a4a049a54d31fa2f48dc82e2247fe"
+targets = ["client"]
+
+[files."licenses/kovna.txt"]
+size = 638
+sha256 = "ce4985ea3987740bccbea75f01b48a2b31b4eeafaa2775b5a9e8c0b65ffb3498"
 targets = ["client"]
 
 [files."licenses/quaternius-ual.txt"]
@@ -335,6 +425,14 @@ targets = [
     "server",
 ]
 
+[files."maps/de_kovna.ron"]
+size = 17962
+sha256 = "d28ab1346d850ddd7390422a17369cb4ee6330147a93300feb319978c29c05e9"
+targets = [
+    "client",
+    "server",
+]
+
 [files."maps/dressing/aim_redline_ps.ron"]
 size = 9241
 sha256 = "4107255ffd617ca3ed868fe37ee3472988543904972c67656c9451e4246495d1"
@@ -343,6 +441,11 @@ targets = ["client"]
 [files."maps/dressing/de_foundry.ron"]
 size = 8526
 sha256 = "97839e0be5a231d4052c70aacd16529098d662cd0256565d794f099b296a7435"
+targets = ["client"]
+
+[files."maps/dressing/de_kovna.ron"]
+size = 9849
+sha256 = "e607c9e631aabcc3b2ca865fb89641ebcfff8e653c39ee192dde3497eecadbef"
 targets = ["client"]
 
 [files."maps/ps_aim_duel.ron"]
@@ -385,4 +488,9 @@ targets = ["client"]
 [files."maps/thumbs/de_foundry.png"]
 size = 223871
 sha256 = "b5a0936979e7d74d37cac63530cd57a09b0b9e895e2389c73612d943a1fe9af1"
+targets = ["client"]
+
+[files."maps/thumbs/de_kovna.png"]
+size = 203633
+sha256 = "3008ee7a6b443d051b8fa201e105ee1b9db3ccef6adfa16043ab0c56deb446e0"
 targets = ["client"]

@@ -1,4 +1,4 @@
-//! Bot navigation on the two Visual Upgrade maps, with the simulation's auto-generated
+//! Bot navigation on the Visual Upgrade maps and Kovna, with the simulation's auto-generated
 //! `NavGraph`: every spawn is connected to every other spawn and to the objectives, and
 //! the attacker travel times are competitive. Also checks the structure of the maps
 //! (symmetry of Redline, five spawns per team, two sites on Foundry).
@@ -89,7 +89,16 @@ fn redline_spawns_are_connected_and_symmetric() {
 
 #[test]
 fn foundry_spawns_reach_each_other_and_both_sites() {
-    let l = level("de_foundry");
+    bomb_map_spawns_reach_each_other_and_both_sites("de_foundry");
+}
+
+#[test]
+fn kovna_spawns_reach_each_other_and_both_sites() {
+    bomb_map_spawns_reach_each_other_and_both_sites("de_kovna");
+}
+
+fn bomb_map_spawns_reach_each_other_and_both_sites(name: &str) {
+    let l = level(name);
     assert_spawns_connected(&l);
     assert_eq!(l.def.bomb_sites.len(), 2);
     for team in [Team::Attack, Team::Defense] {
@@ -110,7 +119,24 @@ fn foundry_spawns_reach_each_other_and_both_sites() {
 
 #[test]
 fn foundry_travel_times_are_competitive() {
-    let l = level("de_foundry");
+    bomb_map_travel_times_are_competitive("de_foundry");
+}
+
+/// Kovna: same windows (attack 7-20 s, defense 3-12 s), plus the measured A <-> B rotation.
+#[test]
+fn kovna_travel_times_are_competitive() {
+    bomb_map_travel_times_are_competitive("de_kovna");
+    let l = level("de_kovna");
+    let p = l
+        .nav
+        .path(site_target(&l, 0), site_target(&l, 1))
+        .expect("A -> B path");
+    let secs = path_len(&p) / 250.0;
+    assert!((5.0..=12.0).contains(&secs), "rotation A -> B: {secs:.1} s");
+}
+
+fn bomb_map_travel_times_are_competitive(name: &str) {
+    let l = level(name);
     let walk = 250.0;
     for (team, lo, hi) in [(Team::Attack, 7.0, 20.0), (Team::Defense, 3.0, 12.0)] {
         for s in l.def.spawns.iter().filter(|s| s.team == team) {
@@ -182,6 +208,19 @@ fn foundry_bots_leave_their_spawn_and_fight() {
     let (far, kills, plants) = bot_match("de_foundry", "competitive", 10, 60.0);
     println!("foundry: farthest {far:?}, kills {kills}, plants {plants}");
     // Defenders may hold their angles; attackers must move out and take routes.
+    assert!(
+        far.iter()
+            .filter(|(t, _)| *t == Team::Attack)
+            .all(|(_, d)| *d > 300.0),
+        "an attacker stayed at spawn: {far:?}"
+    );
+    assert!(kills > 0, "no engagement in 60 s");
+}
+
+#[test]
+fn kovna_bots_leave_their_spawn_and_fight() {
+    let (far, kills, plants) = bot_match("de_kovna", "competitive", 10, 60.0);
+    println!("kovna: farthest {far:?}, kills {kills}, plants {plants}");
     assert!(
         far.iter()
             .filter(|(t, _)| *t == Team::Attack)

@@ -66,3 +66,19 @@ chars = [
     "25,1,90,0,0,0,pistol,blue,i",
     "75,1,90,180,0,0,rifle,red",
 ]
+
+[kovna-site-a]
+map = "de_kovna"
+cam = [40, 90, -790, 47.6, -7.4]
+
+[kovna-site-b]
+map = "de_kovna"
+cam = [1360, 160, -150, 98.8, -10.2]
+
+[kovna-mid]
+map = "de_kovna"
+cam = [-560, 64, -150, -90, -0.4]
+
+[kovna-vue-generale]
+map = "de_kovna"
+cam = [0, 1500, 1500, 0, -48]

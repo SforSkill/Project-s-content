@@ -9,11 +9,12 @@
 //! `maps/dressing/<map>.ron` (see `props.rs`).
 
 mod foundry;
+mod kovna;
 mod props;
 mod redline;
 
 use glam::Vec3;
-use props::{Catalog, Lighting, MapDressing, MapMeta, PropPlacement, place_box};
+use props::{Ambience, Catalog, Lighting, MapDressing, MapMeta, PropPlacement, place_box};
 use ps_physics::map::{
     BrushDef, LabelDef, MapDef, RampDir, SpawnDef, TargetDef, TargetKind, ZoneDef,
 };
@@ -23,6 +24,7 @@ use std::path::{Path, PathBuf};
 struct Builder {
     map: MapDef,
     catalog: Option<Catalog>,
+    ambience: Option<Ambience>,
     placed: Vec<PropPlacement>,
 }
 
@@ -47,7 +49,16 @@ impl Builder {
             },
             catalog: None,
             placed: Vec::new(),
+            ambience: None,
         }
+    }
+
+    /// Sets the looping ambient sound written to the dressing.
+    fn ambience(&mut self, sound: &str, volume: f32) {
+        self.ambience = Some(Ambience {
+            sound: sound.into(),
+            volume,
+        });
     }
 
     /// Enables `prop()` with the asset catalogue.
@@ -97,6 +108,7 @@ impl Builder {
             lighting,
             props: self.placed,
             meta,
+            ambience: self.ambience,
         });
         Generated {
             map: self.map,
@@ -807,6 +819,7 @@ fn main() {
         aim_duel().into(),
         redline::aim_redline(Catalog::load(&catalog_path)),
         foundry::de_foundry(Catalog::load(&catalog_path)),
+        kovna::de_kovna(Catalog::load(&catalog_path)),
     ];
     for Generated { map, dressing } in generated {
         let text = ron::ser::to_string_pretty(&map, cfg.clone()).expect("serialize map");

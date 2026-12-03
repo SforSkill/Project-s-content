@@ -47,6 +47,15 @@ points = [
     "Habillée de props GLB ; les collisions sont générées depuis le même catalogue.",
 ]
 
+[maps.de_kovna]
+summary = "Carte bombe originale dans une aciérie désaffectée : site A dehors, site B couvert, mid sur un crassier."
+description = "Une carte bombe originale dans une aciérie abandonnée que la nature reprend. Le site A se joue dehors, dans la cour des silos ; le site B est couvert, dans la halle de coulée avec son four et son deck à 96 unités. Le mid se dispute autour d’un crassier de 48 unités."
+points = [
+    "Les attaquants rejoignent les sites en 11 à 13 s, les défenseurs en 4,5 à 8 s à 250 u/s.",
+    "Aucune ligne de vue ne dépasse 2000 unités entre points de navigation.",
+    "Habillée d’un kit de props GLB original et d’une ambiance sonore ; équilibrage à confirmer en playtest.",
+]
+
 [maps.ps_citadel]
 summary = "Carte compétitive à deux sites de bombe, zones d’achat, routes longues et courtes, murs traversables."
 description = "La première carte compétitive de Project S : deux sites de bombe, des zones d’achat, des routes longues et courtes et des murs traversables. C’est la carte des parties automatiques en 5 contre 5."
@@ -91,5 +100,9 @@ foundry-site-a = "Foundry, site de bombe A."
 foundry-site-b = "Foundry, site de bombe B."
 foundry-mid = "Foundry, mid autour du four."
 foundry-en-partie = "Foundry, duel sur le site B (démo personnages)."
+kovna-site-a = "Kovna, site de bombe A dans la cour des silos."
+kovna-site-b = "Kovna, site de bombe B vu depuis le deck."
+kovna-mid = "Kovna, mid vers le crassier."
+kovna-vue-generale = "Kovna, vue générale depuis le sud."
 redline-duel = "Redline, couloir de duel."
 redline-vue-fps = "Redline, vue à la première personne."

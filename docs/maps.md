@@ -14,6 +14,7 @@ La construction se fait en trois temps :
 |---|---|---|---|---|
 | `aim_redline_ps` | Redline | 74 + 47 props | training, duel, deathmatch | arène industrielle symétrique 2304 x 3072 (symétrie centrale testée) : conteneurs, caisses, passerelle à 96 u, ligne rouge centrale ; habillage GLB |
 | `de_foundry` | Foundry | 117 + 42 props | competitive (5v5 MR15), deathmatch | carte bombe originale : 2 sites (A surélevé 32 u, B avec mezzanine 96 u), mid autour d'un four avec passerelle, 3 voies (A long, mid, tunnel B), garage, fenêtre et tôle traversables ; habillage GLB |
+| `de_kovna` | Kovna | 79 + 54 props | competitive (5v5 MR15) | carte bombe originale, aciérie désaffectée (grille de 48 u, `kovna.rs`) : A extérieur (cour des silos, quai 32 u), B couvert (halle de coulée, four, deck 96 u), mid sur un crassier de 48 u ; spawns décalés NE/SO ; habillage GLB (kit `kovna.*`), ambiance sonore. Layout, kit, mesures, playtest : `docs/kovna/` |
 | `ps_aim_duel` | Aim Duel | 26 | duel, deathmatch, training | arène 1v1 longue et étroite : longue ligne de vue entre les spawns, couverts bas symétriques, lignes rouges au sol (milieu, couloirs) |
 | `ps_citadel` | Citadelle | 50 | competitive, deathmatch, training | carte compétitive : 2 sites de bombe, zones d'achat, routes longues et courtes, murs traversables |
 | `ps_duel_lab` | Duel Lab | 23 | duel, deathmatch, training | arène 1v1 ; utilisée par les tests réseau et le laboratoire |
@@ -61,6 +62,10 @@ pivot au centre de la base, façade vers +Z, rotation de Bevy autour de +Y) écr
   `phys_material`, balles selon `bullets`), vues par le serveur et les bots ;
 - dans `maps/dressing/<carte>.ron` (`MapDressing` : éclairage, props, méta), le placement
   visuel, pour le client seulement (manifeste : cible `client`).
+
+`Builder::ambience(son, volume)` ajoute au dressing une boucle d'ambiance (`ambience`, WAV sous le
+dossier de contenu), lue par le client sous le volume « jeu » ; le champ est omis quand la carte n'en a pas.
+Le client ne dessine pas la brique d'un prop dont le modèle est chargé (même boîte que le catalogue).
 
 `ps-sim` ignore `maps/dressing/`. La miniature `maps/thumbs/<carte>.png` est référencée mais
 doit être produite par une vraie capture du jeu.

@@ -221,6 +221,10 @@ struct Source {
     redistribution: bool,
 }
 
+/// License id of assets created for Projet S (Creative Factory), covered by the repository
+/// `LICENSE`; `licenses/<source>.txt` holds a copy of it.
+pub const FIRST_PARTY_LICENSE: &str = "LicenseRef-Projet-S";
+
 /// Checks `catalog/assets.toml`: each entry points to an existing GLB with the
 /// right SHA-256 and to a redistributable license source. Returns the number of
 /// entries (0 when there is no catalog yet).
@@ -252,7 +256,11 @@ pub fn check_catalog(root: &Path) -> Result<usize, String> {
             .packs
             .get(&a.source)
             .ok_or_else(|| format!("{}: unknown source {}", a.id, a.source))?;
-        if !src.redistribution || !(src.license == "CC0-1.0" || src.license.starts_with("CC-BY")) {
+        // CC0 / CC-BY third-party packs, or first-party creations under the repository LICENSE.
+        let compatible = src.license == "CC0-1.0"
+            || src.license.starts_with("CC-BY")
+            || src.license == FIRST_PARTY_LICENSE;
+        if !src.redistribution || !compatible {
             return Err(format!(
                 "{}: source {} is not redistributable",
                 a.id, a.source

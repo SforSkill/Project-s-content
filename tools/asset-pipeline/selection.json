@@ -62,7 +62,17 @@
    "retrieved": "2026-11-30",
    "archive": "~/assets-cache/universal-base-characters/universal-base-characters-standard.zip",
    "license_file": "~/assets-cache/universal-base-characters/x/Universal Base Characters[Standard]/License_Standard.txt",
-   "modifications": "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB."
+   "modifications": "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB. Dérivé `liquid_male.glb` (Superhero Male) : maillage simplifié, tête lissée en ovoïde, coulures, textures liquides cuites, squelette inchangé (tools/asset-pipeline/liquid_humanoid.py)."
+  },
+  "kovna": {
+   "original": true,
+   "pkg": "kovna",
+   "name": "Kovna — kit de la carte de_kovna",
+   "author": "SforSkill (Projet S)",
+   "license": "LicenseRef-Projet-S",
+   "license_file": "LICENSE",
+   "tool": "Creative Factory (Blender 5.2, MaterialCraft), scripts docs/kovna/props",
+   "modifications": "Créations originales : scripts Blender procéduraux et matériaux MaterialCraft kv_* ; textures réduites à 256 px par tools/asset-pipeline/shrink_glb.py."
   }
  },
  "assets": [
@@ -552,6 +562,139 @@
    "scale": 200,
    "yaw": 0,
    "collision": "box"
+  },
+  {
+   "pack": "kovna",
+   "file": "silo",
+   "category": "kovna",
+   "tactical": "wall",
+   "phys_material": "metal_thick",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "box",
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "crate-low",
+   "category": "kovna",
+   "tactical": "cover",
+   "phys_material": "crate",
+   "scale": 1,
+   "yaw": 0
+  },
+  {
+   "pack": "kovna",
+   "file": "crate-tall",
+   "category": "kovna",
+   "tactical": "cover",
+   "phys_material": "crate",
+   "scale": 1,
+   "yaw": 0
+  },
+  {
+   "pack": "kovna",
+   "file": "drums",
+   "category": "kovna",
+   "tactical": "cover",
+   "phys_material": "metal_thin",
+   "scale": 1,
+   "yaw": 0
+  },
+  {
+   "pack": "kovna",
+   "file": "kiln",
+   "category": "kovna",
+   "tactical": "cover",
+   "phys_material": "brick",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "box",
+   "walkable_top": true
+  },
+  {
+   "pack": "kovna",
+   "file": "chimney",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "brick",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "sign-a",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "sign-b",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "pipe-run",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "truss",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "metal_thin",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "birch",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "wood",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
+  },
+  {
+   "pack": "kovna",
+   "file": "weeds",
+   "category": "kovna",
+   "tactical": "decor",
+   "phys_material": "wood",
+   "scale": 1,
+   "yaw": 0,
+   "collision": "none",
+   "bullets": false,
+   "walkable_top": false
   }
  ],
  "characters": [
@@ -566,6 +709,12 @@
    "kind": "character",
    "pack": "quaternius-ubc",
    "path": "assets/characters/ubc_superhero_female.glb"
+  },
+  {
+   "id": "project-s.liquid_male",
+   "kind": "character",
+   "pack": "quaternius-ubc",
+   "path": "assets/characters/liquid_male.glb"
   },
   {
    "id": "quaternius.ual.locomotion",

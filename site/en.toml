@@ -47,6 +47,15 @@ points = [
     "Dressed with GLB props; collisions are generated from the same catalog.",
 ]
 
+[maps.de_kovna]
+summary = "Original bomb map in an abandoned steelworks: outdoor site A, covered site B, mid on a slag heap."
+description = "An original bomb map in an abandoned steelworks that nature is taking back. Site A is played outside, in the silo yard; site B is covered, in the casting hall with its furnace and a deck at 96 units. Mid is fought over around a 48-unit slag heap."
+points = [
+    "Attackers reach the sites in 11–13 s, defenders in 4.5–8 s at 250 u/s.",
+    "No sightline between navigation points exceeds 2000 units.",
+    "Dressed with an original GLB prop kit and ambient sound; balance still to be confirmed in playtests.",
+]
+
 [maps.ps_citadel]
 summary = "Competitive map with two bomb sites, buy zones, long and short routes, penetrable walls."
 description = "The first competitive map of Project S: two bomb sites, buy zones, long and short routes and penetrable walls. It is the map used by the automated 5 v 5 runs."
@@ -91,5 +100,9 @@ foundry-site-a = "Foundry, bomb site A."
 foundry-site-b = "Foundry, bomb site B."
 foundry-mid = "Foundry, mid around the furnace."
 foundry-en-partie = "Foundry, duel on bomb site B (character demo)."
+kovna-site-a = "Kovna, bomb site A in the silo yard."
+kovna-site-b = "Kovna, bomb site B seen from the deck."
+kovna-mid = "Kovna, mid towards the slag heap."
+kovna-vue-generale = "Kovna, overview from the south."
 redline-duel = "Redline, duel lane."
 redline-vue-fps = "Redline, first-person view."
