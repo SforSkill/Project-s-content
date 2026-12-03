@@ -1,0 +1,95 @@
+[weapons.knife]
+name = "Couteau"
+role = "toujours porté"
+capture = "Personnages en mouvement (démo personnages)."
+
+[weapons.pistol]
+role = "arme de départ"
+capture = "Poses épaulées et inspection d’arme (démo personnages)."
+
+[weapons.smg]
+role = "peu chère, forte récompense"
+
+[weapons.rifle]
+role = "le fusil de référence"
+capture = "Redline, vue à la première personne avec le viewmodel."
+
+[weapons.sniper_light]
+role = "tue d’un tir à la tête, mobile"
+capture = "Poses procédurales (démo personnages)."
+
+[weapons.sniper_heavy]
+role = "tue d’un tir au corps, lent"
+capture = "Poses épaulées et inspection d’arme (démo personnages)."
+
+[weapons.flash]
+name = "Flash"
+role = "aveugle"
+
+[weapons.smoke]
+name = "Fumigène"
+role = "fumée voxel hybride, percée par l’explosive"
+
+[weapons.molotov]
+name = "Molotov"
+role = "interdiction de zone"
+
+[weapons.he]
+name = "Grenade explosive"
+role = "dégâts d’explosion"
+
+[maps.de_foundry]
+summary = "Carte bombe originale : site A surélevé, site B avec mezzanine, trois voies et un mid autour d’un four."
+description = "Une carte bombe originale à deux sites : A surélevé de 32 unités, B avec une mezzanine à 96 unités. Trois voies (A long, mid, tunnel B) se croisent autour d’un four avec passerelle, avec un garage, une fenêtre et une tôle traversables."
+points = [
+    "Les attaquants rejoignent les sites en 10 à 13 s, les défenseurs en 4 à 6 s à 250 u/s.",
+    "La fenêtre et la tôle se traversent au tir.",
+    "Habillée de props GLB ; les collisions sont générées depuis le même catalogue.",
+]
+
+[maps.ps_citadel]
+summary = "Carte compétitive à deux sites de bombe, zones d’achat, routes longues et courtes, murs traversables."
+description = "La première carte compétitive de Project S : deux sites de bombe, des zones d’achat, des routes longues et courtes et des murs traversables. C’est la carte des parties automatiques en 5 contre 5."
+points = [
+    "Les attaquants atteignent A en 12,9 s et B en 14,8 s.",
+    "Un test vérifie que les bots atteignent les deux sites depuis les deux apparitions.",
+    "Réduite de 4096 à 3072 unités pour coller au personnage.",
+]
+
+[maps.aim_redline_ps]
+summary = "Arène industrielle symétrique : conteneurs, caisses, passerelle à 96 unités et ligne rouge centrale."
+description = "Une arène industrielle symétrique de 2304 × 3072 unités, dont la symétrie centrale est vérifiée par un test : conteneurs, caisses, passerelle à 96 unités et ligne rouge au milieu."
+points = [
+    "La symétrie centrale est vérifiée par un test.",
+    "Des bots y jouent une partie à graine fixe sans rester au spawn.",
+]
+
+[maps.ps_aim_duel]
+summary = "Arène 1 contre 1 longue et étroite, longue ligne de vue et couverts bas symétriques."
+description = "Une arène 1 contre 1 longue et étroite : longue ligne de vue entre les apparitions, couverts bas symétriques et lignes rouges au sol pour le milieu et les couloirs."
+points = [
+    "Apparitions à 2400 unités l’une de l’autre.",
+]
+
+[maps.ps_duel_lab]
+summary = "Arène 1 contre 1 utilisée par les tests réseau et le laboratoire."
+description = "Une arène 1 contre 1 utilisée par les tests réseau et le laboratoire réseau."
+points = [
+    "Apparitions à 2200 unités l’une de l’autre.",
+]
+
+[maps.ps_training_lab]
+summary = "Stand de tir avec cibles et un mur de chaque matériau pour tester la pénétration."
+description = "Un stand de tir avec des cibles de 10 à 40 mètres et un mur de chaque matériau, pour constater la pénétration par soi-même."
+points = [
+    "Cibles de 10 à 40 mètres.",
+    "Un mur par matériau de materials.toml.",
+]
+
+[gallery]
+foundry-site-a = "Foundry, site de bombe A."
+foundry-site-b = "Foundry, site de bombe B."
+foundry-mid = "Foundry, mid autour du four."
+foundry-en-partie = "Foundry, manche en cours avec des bots."
+redline-duel = "Redline, couloir de duel."
+redline-vue-fps = "Redline, vue à la première personne."
