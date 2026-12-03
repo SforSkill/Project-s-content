@@ -444,8 +444,8 @@ sha256 = "97839e0be5a231d4052c70aacd16529098d662cd0256565d794f099b296a7435"
 targets = ["client"]
 
 [files."maps/dressing/de_kovna.ron"]
-size = 10249
-sha256 = "449f8838cc073ba6a1c45fb89bfa7932c1150d366affb8bdb520e430fff705c9"
+size = 9849
+sha256 = "e607c9e631aabcc3b2ca865fb89641ebcfff8e653c39ee192dde3497eecadbef"
 targets = ["client"]
 
 [files."maps/ps_aim_duel.ron"]
