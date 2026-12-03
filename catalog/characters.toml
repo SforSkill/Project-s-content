@@ -20,6 +20,16 @@ size = [65.7, 69.88, 11.92]
 tris = 15060
 sha256 = "b4530b39a18df9f293d0a459a3950aa27d47c9c0814989a8e9930b8af57b25ed"
 
+[[character]]
+id = "project-s.liquid_male"
+path = "assets/characters/liquid_male.glb"
+source = "quaternius-ubc"
+skeleton = "quaternius-ual65"
+bones = 65
+size = [73.18, 71.26, 12.05]
+tris = 8368
+sha256 = "c456daa8d7c494513bbb89ec262cdf0dfba319537cf3f6072927db8972e3d637"
+
 [[animation_set]]
 id = "quaternius.ual.locomotion"
 path = "assets/animations/ual_locomotion.glb"

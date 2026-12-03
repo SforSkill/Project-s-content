@@ -65,5 +65,5 @@ license = "CC0-1.0"
 version = "Standard"
 retrieved = "2026-11-30"
 archive_sha256 = "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40"
-modifications = "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB."
+modifications = "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB. Dérivé `liquid_male.glb` (Superhero Male) : maillage simplifié, tête lissée en ovoïde, coulures, textures liquides cuites, squelette inchangé (tools/asset-pipeline/liquid_humanoid.py)."
 redistribution = true

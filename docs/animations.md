@@ -9,6 +9,7 @@ Les translations d'animation sont mises à l'échelle (bassin ≈ 36 u au repos)
 | Fichier | Contenu |
 |---|---|
 | `assets/characters/ubc_superhero_male.glb`, `..._female.glb` | maillage skinné, textures <= 1024 |
+| `assets/characters/liquid_male.glb` | humanoïde liquide dérivé du mannequin masculin (même squelette, voir plus bas) |
 | `assets/animations/ual_locomotion.glb` | idle, walk_fwd, crouch_idle, crouch_walk_fwd, jump_start, jump_air, jump_land |
 | `assets/animations/ual_combat.glb` | pistol_idle, pistol_aim_{neutral,up,down}, pistol_shoot, pistol_reload, hit_chest, hit_head, death, melee_idle, melee_attack |
 
@@ -29,3 +30,12 @@ rotation sur place (turn), pose et tir fusil/sniper/couteau, changement d'arme, 
 Le standard UAL n'en contient pas ; Universal Animation Library 2 (payant ou « nom ton prix ») ou clips locaux
 (`docs/mixamo.md`) peuvent les combler. La cadence de marche = vitesse réelle et le découpage haut/bas du corps sont à
 faire côté client (non couverts ici, non vérifiés).
+
+## Humanoïde liquide (`liquid_male.glb`)
+
+Dérivé de `ubc_superhero_male.glb` par `tools/asset-pipeline/liquid_humanoid.py` (Creative Factory, Blender) :
+maillage simplifié à 8 368 triangles (mains gardées), tête lissée en ovoïde aux dimensions d'origine, coulures et
+gouttes collées à la peau, un matériau `MI_Liquid_Team` (couleur neutre, rugosité et normales cuites en 1024 px).
+Squelette et pose de liaison identiques : les clips UAL s'appliquent tels quels. Silhouette à 1,5 u au plus de
+l'original (contrôlé par le script), donc lecture de la hitbox inchangée. Hauteur 71,26 u.
+Après régénération : `build_catalog.py . selection.json --characters-only`, puis `cargo run -p ps-content-check -- manifest`.

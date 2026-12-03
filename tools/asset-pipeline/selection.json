@@ -62,7 +62,7 @@
    "retrieved": "2026-11-30",
    "archive": "~/assets-cache/universal-base-characters/universal-base-characters-standard.zip",
    "license_file": "~/assets-cache/universal-base-characters/x/Universal Base Characters[Standard]/License_Standard.txt",
-   "modifications": "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB."
+   "modifications": "Import glTF (Superhero Male/Female), échelle 39.37 (hauteur ≈ 72 u), maillage auxiliaire retiré, textures ≤ 1024 px, export GLB. Dérivé `liquid_male.glb` (Superhero Male) : maillage simplifié, tête lissée en ovoïde, coulures, textures liquides cuites, squelette inchangé (tools/asset-pipeline/liquid_humanoid.py)."
   },
   "kovna": {
    "original": true,
@@ -709,6 +709,12 @@
    "kind": "character",
    "pack": "quaternius-ubc",
    "path": "assets/characters/ubc_superhero_female.glb"
+  },
+  {
+   "id": "project-s.liquid_male",
+   "kind": "character",
+   "pack": "quaternius-ubc",
+   "path": "assets/characters/liquid_male.glb"
   },
   {
    "id": "quaternius.ual.locomotion",

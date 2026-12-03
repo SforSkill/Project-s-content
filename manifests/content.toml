@@ -32,6 +32,11 @@ size = 1411244
 sha256 = "5c322f3118c61bb96f2e12231098daf6800a7b02b80344bded619ced2409b4a3"
 targets = ["client"]
 
+[files."assets/characters/liquid_male.glb"]
+size = 2515068
+sha256 = "c456daa8d7c494513bbb89ec262cdf0dfba319537cf3f6072927db8972e3d637"
+targets = ["client"]
+
 [files."assets/characters/ubc_superhero_female.glb"]
 size = 6472436
 sha256 = "b4530b39a18df9f293d0a459a3950aa27d47c9c0814989a8e9930b8af57b25ed"
@@ -333,8 +338,8 @@ sha256 = "52a19dc070eed13b6a4633aa9fdf820493d56a2349028e8686b00b0f76a71511"
 targets = ["client"]
 
 [files."catalog/characters.toml"]
-size = 2391
-sha256 = "f38ad71902d01ce5268f3552afcaa4484192118ae7526feea93f24c782755843"
+size = 2662
+sha256 = "a6399eb3dba7c8eb6ef86027191bcb1d053cec4a7f5a8235b1230d9554090759"
 targets = ["client"]
 
 [files."configs/materials.toml"]
@@ -370,8 +375,8 @@ targets = [
 ]
 
 [files."licenses/ASSET_SOURCES.toml"]
-size = 3135
-sha256 = "db468729a549c8af89da94a613bee52c782525159087834bd3c352f1526a9384"
+size = 3327
+sha256 = "756dbc220005c1ad40f572477707f43c7dcf4655377b3cf83b09e271a95b829c"
 targets = ["client"]
 
 [files."licenses/kenney-city-kit-industrial.txt"]

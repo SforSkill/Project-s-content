@@ -19,6 +19,12 @@ selection.json :
                "collision": null, "bullets": null, "walkable_top": null, "boxes": null}]}
 Les champs null sont déduits. Les GLB et leur `.json` (AABB, tris) sont lus sous
 assets/environment/<category>/<name>.glb ; les `.json` temporaires sont supprimés.
+
+    python3 build_catalog.py <racine> <selection.json> --characters-only
+
+Régénère seulement les [[character]] de catalog/characters.toml, sans archives ni `.json` :
+mesures lues dans le GLB (personnage produit hors import, p. ex. dans la Creative Factory).
+Les [[animation_set]] existants sont recopiés tels quels.
 """
 import hashlib
 import json
@@ -85,6 +91,47 @@ def glb_info(path):
     return [hi[k] - lo[k] for k in range(3)], tris
 
 
+def glb_meta(path):
+    """Os, taille (AABB de bind, Y-up) et triangles lus dans l'en-tête JSON du GLB."""
+    with open(path, "rb") as f:
+        b = f.read()
+    n = struct.unpack("<I", b[12:16])[0]
+    d = json.loads(b[20:20 + n])
+    lo, hi, tris = [1e9] * 3, [-1e9] * 3, 0
+    for m in d["meshes"]:
+        for p in m["primitives"]:
+            a = d["accessors"][p["attributes"]["POSITION"]]
+            lo = [min(x, y) for x, y in zip(lo, a["min"])]
+            hi = [max(x, y) for x, y in zip(hi, a["max"])]
+            tris += d["accessors"][p["indices"]]["count"] // 3
+    return {"bones": len(d["skins"][0]["joints"]), "size": [h - l for l, h in zip(lo, hi)], "tris": tris}
+
+
+def character_entry(root, c, meta):
+    return ["[[character]]", f"id = {q(c['id'])}", f"path = {q(c['path'])}", f"source = {q(c['pack'])}",
+            'skeleton = "quaternius-ual65"', f"bones = {meta['bones']}",
+            f"size = {fl(meta['size'])}", f"tris = {meta['tris']}",
+            f"sha256 = {q(sha256(os.path.join(root, c['path'])))}", ""]
+
+
+CH_HEADER = "# Généré par build_catalog.py. Squelette commun `quaternius-ual65` (65 os) : un clip s'applique à tout personnage.\n"
+
+
+def characters_only(root, sel):
+    path = os.path.join(root, "catalog/characters.toml")
+    old = open(path, encoding="utf-8").read().replace("\r\n", "\n")
+    # Blocs [[animation_set]] recopiés à l'identique (leurs clips viennent de l'import, pas du GLB).
+    sets = ["[[animation_set]]" + blk.rstrip("\n") + "\n" for blk in old.split("[[animation_set]]")[1:]]
+    ch = [CH_HEADER]
+    for c in sel.get("characters", []):
+        if c["kind"] == "character":
+            ch += character_entry(root, c, glb_meta(os.path.join(root, c["path"])))
+    ch += sets
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(ch))
+    print(f"{sum(c['kind'] == 'character' for c in sel['characters'])} personnages, {len(sets)} jeux d'animations")
+
+
 def name_of(a):
     return a["file"].replace("-", "_")
 
@@ -123,6 +170,8 @@ def fl(v):
 def main():
     root, sel_path = sys.argv[1], sys.argv[2]
     sel = json.load(open(sel_path, encoding="utf-8"))
+    if "--characters-only" in sys.argv[3:]:
+        return characters_only(root, sel)
     out = [
         "# Généré par tools/asset-pipeline/build_catalog.py — ne pas éditer à la main.\n",
     ]
@@ -177,16 +226,15 @@ def main():
         glb = os.path.join(root, c["path"])
         meta = json.load(open(glb + ".json", encoding="utf-8"))
         used.add(c["pack"])
-        ch.append("[[character]]" if c["kind"] == "character" else "[[animation_set]]")
-        ch += [f"id = {q(c['id'])}", f"path = {q(c['path'])}", f"source = {q(c['pack'])}",
-               'skeleton = "quaternius-ual65"', f"bones = {meta['bones']}"]
         if c["kind"] == "character":
-            ch += [f"size = {fl(meta['size'])}", f"tris = {meta['tris']}"]
+            ch += character_entry(root, c, meta)
         else:
-            ch += ["clips = [" + ", ".join(
-                "{ name = %s, source = %s, seconds = %s }" % (q(k["name"]), q(k["source"]), k["seconds"])
-                for k in meta["clips"]) + "]"]
-        ch += [f"sha256 = {q(sha256(glb))}", ""]
+            ch += ["[[animation_set]]", f"id = {q(c['id'])}", f"path = {q(c['path'])}", f"source = {q(c['pack'])}",
+                   'skeleton = "quaternius-ual65"', f"bones = {meta['bones']}",
+                   "clips = [" + ", ".join(
+                       "{ name = %s, source = %s, seconds = %s }" % (q(k["name"]), q(k["source"]), k["seconds"])
+                       for k in meta["clips"]) + "]",
+                   f"sha256 = {q(sha256(glb))}", ""]
         os.remove(glb + ".json")
     if chars:
         open(os.path.join(root, "catalog/characters.toml"), "w", encoding="utf-8", newline="\n").write("\n".join(ch))
