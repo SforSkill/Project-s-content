@@ -32,7 +32,7 @@ cam = [-420, 64, 1000, -18, -2]
 
 [redline-vue-fps]
 map = "aim_redline_ps"
-play = { mode = "duel", bots = 0 }
+play = { mode = "duel", bots = 0, turn = 0 }
 
 [personnages-mouvement]
 map = "aim_redline_ps"
