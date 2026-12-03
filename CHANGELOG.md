@@ -2,6 +2,15 @@
 
 Toutes les versions de `Project-s-content`. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.6.0](https://github.com/SforSkill/Project-s-content/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* carte de_kovna, armes texturées, ambiance et personnage liquide ([#14](https://github.com/SforSkill/Project-s-content/issues/14)) ([836dc11](https://github.com/SforSkill/Project-s-content/commit/836dc11475b1228abfc96f3d03f92af675821010))
+* **site:** scènes des captures prises à chaque release ([#13](https://github.com/SforSkill/Project-s-content/issues/13)) ([428d351](https://github.com/SforSkill/Project-s-content/commit/428d35120a112858f4d93eff8c0fefa472e8e8ce))
+* **site:** textes et captures des armes et cartes pour le site ([#11](https://github.com/SforSkill/Project-s-content/issues/11)) ([faee8ae](https://github.com/SforSkill/Project-s-content/commit/faee8aea225660816b1e041b366d2a1a4fea01e0))
+
 ## [0.5.0](https://github.com/SforSkill/Project-s-content/compare/v0.4.0...v0.5.0) (2026-12-01)
 
 
