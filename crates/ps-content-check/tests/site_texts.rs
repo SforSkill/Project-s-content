@@ -84,3 +84,28 @@ fn every_map_has_a_known_status() {
         );
     }
 }
+
+#[test]
+fn every_site_capture_is_a_scene_of_a_known_map() {
+    let media = table("site/media.toml");
+    let scenes = table("site/captures.toml");
+    let maps = map_ids();
+    for (name, scene) in &scenes {
+        let map = scene["map"].as_str().unwrap();
+        assert!(maps.iter().any(|m| m == map), "{name}: unknown map {map}");
+        assert!(
+            scene.get("play").is_some() != scene.get("cam").is_some(),
+            "{name}: exactly one of cam or play"
+        );
+    }
+    let weapons = media["weapons"].as_table().unwrap().values();
+    let galleries = media["maps"].as_table().unwrap().values();
+    let used = weapons.chain(galleries.flat_map(|m| m["gallery"].as_array().unwrap()));
+    for shot in used {
+        let shot = shot.as_str().unwrap();
+        assert!(
+            scenes.contains_key(shot),
+            "{shot}: no scene in site/captures.toml"
+        );
+    }
+}

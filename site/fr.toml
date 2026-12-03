@@ -90,6 +90,6 @@ points = [
 foundry-site-a = "Foundry, site de bombe A."
 foundry-site-b = "Foundry, site de bombe B."
 foundry-mid = "Foundry, mid autour du four."
-foundry-en-partie = "Foundry, manche en cours avec des bots."
+foundry-en-partie = "Foundry, partie avec des bots."
 redline-duel = "Redline, couloir de duel."
 redline-vue-fps = "Redline, vue à la première personne."
