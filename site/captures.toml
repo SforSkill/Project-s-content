@@ -24,7 +24,11 @@ chars = [
 
 [foundry-en-partie]
 map = "de_foundry"
-play = { mode = "competitive", bots = 9 }
+cam = [1080, 80, -450, 8, -5]
+chars = [
+    "1130,1,-600,180,0,0,rifle,red,c",
+    "1080,1,-820,0,0,0,rifle,blue,f",
+]
 
 [redline-duel]
 map = "aim_redline_ps"
