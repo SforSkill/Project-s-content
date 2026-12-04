@@ -2,6 +2,13 @@
 
 Toutes les versions de `Project-s-content`. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.6.1](https://github.com/SforSkill/Project-s-content/compare/v0.6.0...v0.6.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** simulation v0.3.1 et manifeste régénéré ([6a27b00](https://github.com/SforSkill/Project-s-content/commit/6a27b003c8eaf29136e6577bfd1b1d4800f9d196))
+
 ## [0.6.0](https://github.com/SforSkill/Project-s-content/compare/v0.5.0...v0.6.0) (2026-12-03)
 
 
