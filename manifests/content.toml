@@ -1,6 +1,6 @@
 format = 1
-version = "0.5.0"
-data_fingerprint = "76d63738b49607bf"
+version = "0.6.0"
+data_fingerprint = "4b96914ac12abe50"
 
 [files."assets/animations/clips/death.ron"]
 size = 39908
