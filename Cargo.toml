@@ -11,11 +11,11 @@ publish = false
 repository = "https://github.com/SforSkill/Project-s-content"
 
 [workspace.dependencies]
-ps-sim-core = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
-ps-physics = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
-ps-weapons = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
-ps-rules = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
-ps-sim = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.1.0" }
+ps-sim-core = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.3.1" }
+ps-physics = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.3.1" }
+ps-weapons = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.3.1" }
+ps-rules = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.3.1" }
+ps-sim = { git = "https://github.com/SforSkill/Project-s-simulation", tag = "v0.3.1" }
 glam = { version = "0.33", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
